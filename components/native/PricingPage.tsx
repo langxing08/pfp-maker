@@ -53,7 +53,7 @@ export default function PricingPage({ route, content, config }: NativeRouteProps
           if (id === "plans") {
             return (
               <Section key={id} id={id} title={section.title} lead={section.body}>
-                <Cards>
+                <Cards className="pack-cards">
                   {(section.items ?? []).map((item) => {
                     const pack = splitPack(item.title ?? "");
                     const featured = pack.name.toLowerCase().includes("creator");

@@ -499,6 +499,10 @@ img, svg, video { max-width: 100%; height: auto; }
 .ss-faq-item[open] summary::after { content: "–"; }
 .ss-faq-item[open] summary { color: var(--secondary); }
 .ss-faq-answer { padding: 0 1.1rem 1rem; }
+/* Lines belong to real tables and form fields: the FAQ cards are separated
+   by surface and space, not rules. */
+.ss-faq { border-block-start: 0; gap: var(--space-xs-s, 0.6rem); }
+.ss-faq-item { border-block-end: 0; }
 
 /* Real tables keep their lines; everything else is separated by space */
 .ss-scroll table {
@@ -585,6 +589,15 @@ textarea.form-input { min-height: 150px; resize: vertical; }
 .end-cta { margin-block: var(--space-l, 3rem); }
 .table-checked { margin: 0.65rem 0 0; color: var(--muted); font-size: 0.875rem; }
 .pack-note { margin: 1.2rem 0 0; color: var(--muted); font-size: 0.9375rem; }
+/* Pack cards: two wide cards plus the featured pack as a full-width row keep
+   plan body lines in the 45–75 character measure (three-across runs ~35).
+   Same guard and specificity as frame.css's own data-columns blocks, so the
+   kit's three-across and its [data-odd] reset cannot win back. */
+@container (min-width: 56rem) {
+  .ss-cards[data-columns="3"].pack-cards { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  .ss-cards[data-columns="3"].pack-cards > .ss-plan[data-pack="creator"] { grid-column: 1 / -1; }
+}
+.ss-cards.pack-cards .ss-plan-body { max-inline-size: 65ch; }
 
 /* The big pack price and its period read as one line: baseline, a real gap. */
 .ss-plan-amount { display: flex; align-items: baseline; flex-wrap: wrap; gap: 0.6rem; }
