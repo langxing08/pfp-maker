@@ -1,0 +1,188 @@
+{
+  "title": "Pfp Maker – Free Avatar Tool for Discord, TikTok & Gaming",
+  "description": "Make a free pfp in your browser: upload a selfie, pick a style, and crop it to the exact circle for Discord, Instagram, TikTok or X. No sign-up, no upload.",
+  "h1": "Pfp Maker – Your Avatar, Right in Your Browser",
+  "heroText": "Pfp Maker turns one selfie into a set of avatars ready to wear: pick a style, frame the circle, and export at the exact size Discord, Instagram, TikTok or X wants. It runs in your browser, so no sign-up is needed and your photo never leaves your device. Free exports are watermarked, low-resolution previews; a one-time pack unlocks clean HD versions.",
+  "ctas": [
+    {
+      "label": "Make my pfp",
+      "href": "/",
+      "primary": true
+    }
+  ],
+  "sections": [
+    {
+      "id": "tool",
+      "title": "The tool",
+      "body": "The editor above is the whole product: one photo in, a finished avatar out. A pfp is just the avatar that stands in for you online ([Wikipedia: Avatar](https://en.wikipedia.org/wiki/Avatar_(computing))), and that is exactly what it makes."
+    },
+    {
+      "id": "how-it-works",
+      "title": "How it works",
+      "body": "Four short steps, and the whole thing runs while you watch.",
+      "steps": [
+        {
+          "title": "Drop in a selfie",
+          "body": "Any clear photo works, even an old one. It loads straight into the editor on your device and is never sent to a server."
+        },
+        {
+          "title": "Pick a style",
+          "body": "Try presets like cartoon, pixel art, neon glow or a rainbow pride ring until one feels like you. Switching styles never changes your original photo."
+        },
+        {
+          "title": "Frame the circle",
+          "body": "Drag and zoom until your face sits centered in the circle, the same round frame every major platform shows."
+        },
+        {
+          "title": "Export and switch",
+          "body": "Download the free preview or a purchased HD pack, then upload it to your profile. Done in a couple of minutes."
+        }
+      ]
+    },
+    {
+      "id": "styles",
+      "title": "Styles you can wear",
+      "body": "Each preset restyles the same photo, so you can test several looks and keep the one that lands. A few favorites:",
+      "items": [
+        {
+          "title": "Anime",
+          "body": "Big eyes, clean lines and soft shading, the classic anime pfp look. Its own preset page [anime pfp maker](/anime-pfp-maker/) holds the full set."
+        },
+        {
+          "title": "Pixel art",
+          "body": "Your face rebuilt from chunky pixels, a nod to the games you grew up on. Pairs well with retro gaming servers."
+        },
+        {
+          "title": "Neon glow",
+          "body": "A dark border with a colored rim light around your silhouette. Reads clearly even at the smallest avatar size."
+        },
+        {
+          "title": "Watercolor",
+          "body": "Soft washes of color bleeding past your outline, for a gentler, hand-painted feel."
+        },
+        {
+          "title": "Pride",
+          "body": "Rainbow rings and pride flag gradients around your photo. The dedicated [pride pfp maker](/pride-pfp-maker/) page loads those presets for you."
+        },
+        {
+          "title": "Gaming",
+          "body": "Bold outlines and colors that hold up next to game logos, including a set made for [Gorilla Tag players](/gorilla-tag-pfp-maker/)."
+        }
+      ]
+    },
+    {
+      "id": "free-no-ai",
+      "title": "Free, private, and no AI",
+      "body": "Everything on this page works without an account and without AI generation. That is deliberate: a fast avatar should not cost your photo or your patience.",
+      "items": [
+        {
+          "title": "Your photo stays with you",
+          "body": "The editor runs entirely in your browser. Nothing is uploaded, so there is no cloud copy of your face to worry about."
+        },
+        {
+          "title": "Free means usable",
+          "body": "Free exports are watermarked, low-resolution previews with no daily cap, enough to try every style. One-time packs on the [pricing page](/pricing/) unlock clean HD files."
+        },
+        {
+          "title": "Background-free exports",
+          "body": "Choose a transparent PNG when you want your avatar without a background, ready to drop on any profile color."
+        }
+      ]
+    },
+    {
+      "id": "faq",
+      "title": "Pfp maker FAQ",
+      "body": "Quick answers before you upload anything."
+    },
+    {
+      "id": "get-started",
+      "title": "Your next avatar is minutes away",
+      "body": "Upload one photo above, and wear a new pfp before your next message."
+    }
+  ],
+  "faq": [
+    {
+      "question": "Is the pfp maker really free?",
+      "answer": "Yes. Every style, the circular crop and the exports run free in your browser with no daily limit; free files are watermarked, low-resolution previews. Clean, high-resolution files come from one-time packs instead of a subscription, on the pricing page."
+    },
+    {
+      "question": "Is my photo uploaded anywhere?",
+      "answer": "No. The whole editor runs in your browser, so your photo is processed on your own device and never sent to a server. Closing the tab clears it completely."
+    },
+    {
+      "question": "What size should a Discord pfp be?",
+      "answer": "Discord shows a small circle, so export a square image with your face centered and it will crop cleanly. The editor frames that circle for you before you download, so what you see is what your profile shows."
+    },
+    {
+      "question": "Does this use AI to redraw my face?",
+      "answer": "No. Styles are applied with ordinary image filters and overlays, so the result looks like you, not like a stranger who happens to share your hair color. It also means nothing is sent away for processing."
+    },
+    {
+      "question": "Can two of us get matching avatars?",
+      "answer": "Yes. Pick the same style and border on both photos and you get a matched set. The [couple pfp maker](/couple-pfp-maker/) page is set up for exactly that, and works for squads and teammates too."
+    }
+  ],
+  "schema": {
+    "@context": "https://schema.org",
+    "@graph": [
+      {
+        "@type": "SoftwareApplication",
+        "name": "Pfp Maker",
+        "applicationCategory": "DesignApplication",
+        "operatingSystem": "Any",
+        "browserRequirements": "Requires JavaScript",
+        "offers": {
+          "@type": "Offer",
+          "price": "0",
+          "priceCurrency": "USD",
+          "description": "Free watermarked previews; one-time packs unlock HD exports"
+        }
+      },
+      {
+        "@type": "FAQPage",
+        "mainEntity": [
+          {
+            "@type": "Question",
+            "name": "Is the pfp maker really free?",
+            "acceptedAnswer": {
+              "@type": "Answer",
+              "text": "Yes. Every style, the circular crop and the exports run free in your browser with no daily limit; free files are watermarked, low-resolution previews. Clean, high-resolution files come from one-time packs instead of a subscription."
+            }
+          },
+          {
+            "@type": "Question",
+            "name": "Is my photo uploaded anywhere?",
+            "acceptedAnswer": {
+              "@type": "Answer",
+              "text": "No. The whole editor runs in your browser, so your photo is processed on your own device and never sent to a server."
+            }
+          },
+          {
+            "@type": "Question",
+            "name": "What size should a Discord pfp be?",
+            "acceptedAnswer": {
+              "@type": "Answer",
+              "text": "Discord shows a small circle, so export a square image with your face centered and it will crop cleanly."
+            }
+          },
+          {
+            "@type": "Question",
+            "name": "Does this use AI to redraw my face?",
+            "acceptedAnswer": {
+              "@type": "Answer",
+              "text": "No. Styles are applied with ordinary image filters and overlays, so the result looks like you, and nothing is sent away for processing."
+            }
+          },
+          {
+            "@type": "Question",
+            "name": "Can two of us get matching avatars?",
+            "acceptedAnswer": {
+              "@type": "Answer",
+              "text": "Yes. Pick the same style and border on both photos and you get a matched set. The couple pfp maker page is set up for exactly that."
+            }
+          }
+        ]
+      }
+    ]
+  }
+}

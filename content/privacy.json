@@ -1,0 +1,44 @@
+{
+  "title": "Privacy – Pfp Maker",
+  "description": "How Pfp Maker handles your selfie, the avatar you make from it, and the data a purchase creates. How to ask for deletion.",
+  "h1": "Privacy",
+  "heroText": "Pfp Maker exists to make avatars, not to collect about you. This page says what the site receives, what it keeps, and how to ask for it to be removed.",
+  "ctas": [],
+  "sections": [
+    {
+      "id": "what-we-receive",
+      "title": "What the site receives",
+      "body": "When you use the tool, it receives the photo you upload and the style you pick, because that is what it needs to make your avatar. The site does not ask for an account to make avatars, so it does not need a name, a profile or a contact list."
+    },
+    {
+      "id": "purchases",
+      "title": "Purchases",
+      "body": "If you buy a one-time pack, the payment provider processes the payment and the site keeps the minimum record it needs to unlock your downloads and handle support. Card details go to the payment provider, not to the site."
+    },
+    {
+      "id": "deletion",
+      "title": "Asking for deletion",
+      "body": "Write to the owner through the [contact page](/contact/) and say you want your data removed, with the email you used at checkout if you bought a pack. Requests are handled by hand because the site is small, which also means they are read by a person, not a queue."
+    },
+    {
+      "id": "analytics-cookies",
+      "title": "Analytics and cookies",
+      "body": "The site uses privacy-respecting analytics to see which pages are used, and small cookies to keep the tool working between steps. The [cookies page](/cookies/) lists what is set and why."
+    }
+  ],
+  "faq": [
+    {
+      "question": "Is my selfie published anywhere?",
+      "answer": "No. Your photo is used to make the avatar you asked for and is not published, sold or shown to other visitors. If you want any copy of it deleted after your session, ask through the contact page and it will be removed."
+    }
+  ],
+  "schema": {
+    "@context": "https://schema.org",
+    "@type": "Article",
+    "name": "Privacy",
+    "publisher": {
+      "@type": "Organization",
+      "name": "Pfp Maker"
+    }
+  }
+}

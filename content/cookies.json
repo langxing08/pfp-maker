@@ -1,0 +1,33 @@
+{
+  "title": "Cookies – Pfp Maker",
+  "description": "The cookies Pfp Maker sets: what keeps the tool working between steps, and what analytics measures. Nothing here tracks you across other sites.",
+  "h1": "Cookies",
+  "heroText": "Pfp Maker sets as few cookies as it can. Here is every kind, and what each one does.",
+  "ctas": [],
+  "sections": [
+    {
+      "id": "essential",
+      "title": "Essential cookies",
+      "body": "A small cookie keeps your session between the upload, the style picker and the download, so the tool does not lose your place when you move between steps. Without it the avatar tool cannot complete a job."
+    },
+    {
+      "id": "analytics",
+      "title": "Analytics cookies",
+      "body": "Privacy-respecting analytics measures which pages are visited and whether the tool finishes, so the owner can fix what breaks. It records no cross-site identifiers and is not used to build an advertising profile."
+    },
+    {
+      "id": "managing",
+      "title": "Managing cookies",
+      "body": "You can clear or block cookies in your browser settings at any time. Blocking essential cookies breaks the tool, because it has nothing else to hold your place with."
+    }
+  ],
+  "schema": {
+    "@context": "https://schema.org",
+    "@type": "Article",
+    "name": "Cookies",
+    "publisher": {
+      "@type": "Organization",
+      "name": "Pfp Maker"
+    }
+  }
+}

@@ -1,0 +1,192 @@
+{
+  "title": "Pfp Maker Pricing – One-Time Packs, No Subscription",
+  "description": "Free watermarked previews, or a one-time pack for HD avatar exports. See Starter Pack and Creator Pack prices, what each unlocks, and billing answers.",
+  "h1": "Pricing",
+  "heroText": "Pfp Maker is free to use for watermarked previews, and two one-time packs unlock watermark-free, high-resolution avatar downloads. There is no subscription: you pay once for a pack and use it when you need it.",
+  "ctas": [
+    {
+      "label": "Try it free",
+      "href": "/",
+      "primary": false
+    }
+  ],
+  "sections": [
+    {
+      "id": "plans",
+      "title": "Plans",
+      "body": "Pick by how many finished avatars you want to download. Previews are always free; a pack only removes the watermark and raises the export resolution.",
+      "items": [
+        {
+          "title": "Free",
+          "body": "$0. Make and preview avatars in every style, including the [style gallery](/styles/), with watermarked, standard-resolution previews. No account needed."
+        },
+        {
+          "title": "Starter Pack – $4 once",
+          "body": "$4 one-time. 10 HD exports, watermark removed. Suited to refreshing one or two profiles."
+        },
+        {
+          "title": "Creator Pack – $9 once",
+          "body": "$9 one-time. 50 HD exports, watermark removed. The cheaper rate per export, for anyone making avatars for several profiles or a whole squad."
+        }
+      ]
+    },
+    {
+      "id": "comparison",
+      "title": "Starter Pack vs Creator Pack",
+      "body": "Both packs buy the same thing: HD downloads without the watermark. Only the number of exports and the price differ. Checkout runs through a secure card payment page, and questions before buying go through the [contact page](/contact/).",
+      "table": {
+        "caption": "What each pack includes",
+        "columns": [
+          "Free",
+          "Starter Pack",
+          "Creator Pack"
+        ],
+        "rows": [
+          {
+            "cells": [
+              "Price",
+              "$0",
+              "$4 one-time"
+            ],
+            "status": "working",
+            "recordKey": "price-row"
+          },
+          {
+            "cells": [
+              "HD exports",
+              "0 (watermarked previews only)",
+              "10"
+            ],
+            "status": "working",
+            "recordKey": "exports-row"
+          },
+          {
+            "cells": [
+              "Price per HD export",
+              "not applicable",
+              "$0.40"
+            ],
+            "status": "working",
+            "recordKey": "per-export-row"
+          },
+          {
+            "cells": [
+              "Watermark on exports",
+              "Yes",
+              "No"
+            ],
+            "status": "working",
+            "recordKey": "watermark-row"
+          },
+          {
+            "cells": [
+              "Subscription",
+              "None",
+              "None"
+            ],
+            "status": "working",
+            "recordKey": "subscription-row"
+          }
+        ],
+        "lastCheckedAt": "2026-12-25"
+      }
+    },
+    {
+      "id": "faq",
+      "title": "Billing questions",
+      "body": "The questions buyers ask before checkout."
+    }
+  ],
+  "faq": [
+    {
+      "question": "Is this a subscription?",
+      "answer": "No. Starter Pack and Creator Pack are one-time payments, and the free preview tier stays free. Nothing renews and there is no monthly bill to cancel."
+    },
+    {
+      "question": "What happens right after I pay?",
+      "answer": "The pack is applied to your session immediately: exports switch to high resolution and the watermark is removed. You can download as many avatars as the pack includes, starting from the avatar you were already making."
+    },
+    {
+      "question": "Can I get a refund?",
+      "answer": "Refunds are handled on their own terms. Read the refund policy on the [refund page](/refund/) before checkout, and contact us through the contact page if a purchase went wrong."
+    },
+    {
+      "question": "Which pack should I pick?",
+      "answer": "Compare the price per HD export in the table above. For one or two profile pictures the Starter Pack covers it; the Creator Pack only becomes the cheaper way to get your downloads once you would need a third Starter Pack, so from 21 or more exports."
+    },
+    {
+      "question": "Do I need an account to use the free tier?",
+      "answer": "No. Making and previewing avatars needs no sign-up. A pack purchase happens at checkout without a subscription or recurring account plan."
+    }
+  ],
+  "schema": {
+    "@context": "https://schema.org",
+    "@graph": [
+      {
+        "@type": "BreadcrumbList",
+        "itemListElement": [
+          {
+            "@type": "ListItem",
+            "position": 1,
+            "name": "Home",
+            "item": "https://site.example/"
+          },
+          {
+            "@type": "ListItem",
+            "position": 2,
+            "name": "Pricing",
+            "item": "https://site.example/pricing/"
+          }
+        ]
+      },
+      {
+        "@type": "SoftwareApplication",
+        "name": "Pfp Maker",
+        "applicationCategory": "DesignApplication",
+        "operatingSystem": "Web",
+        "description": "Online PFP maker for Discord, TikTok and gaming avatars. Free watermarked previews; one-time packs unlock HD exports.",
+        "offers": [
+          {
+            "@type": "Offer",
+            "name": "Starter Pack",
+            "price": "4.00",
+            "priceCurrency": "USD",
+            "description": "One-time pack: 10 HD exports, watermark removed."
+          },
+          {
+            "@type": "Offer",
+            "name": "Creator Pack",
+            "price": "9.00",
+            "priceCurrency": "USD",
+            "description": "One-time pack: 50 HD exports, watermark removed."
+          }
+        ],
+        "publisher": {
+          "@type": "Organization",
+          "name": "Pfp Maker"
+        }
+      },
+      {
+        "@type": "FAQPage",
+        "mainEntity": [
+          {
+            "@type": "Question",
+            "name": "Is this a subscription?",
+            "acceptedAnswer": {
+              "@type": "Answer",
+              "text": "No. Both packs are one-time payments, and the free preview tier stays free. Nothing renews."
+            }
+          },
+          {
+            "@type": "Question",
+            "name": "Can I get a refund?",
+            "acceptedAnswer": {
+              "@type": "Answer",
+              "text": "Read the refund policy on the refund page, and contact us through the contact page if a purchase went wrong."
+            }
+          }
+        ]
+      }
+    ]
+  }
+}

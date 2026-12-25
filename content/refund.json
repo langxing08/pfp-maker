@@ -1,0 +1,40 @@
+{
+  "title": "Refunds – Pfp Maker",
+  "description": "Refund and cancellation terms for Pfp Maker's one-time packs. Nothing renews, so there is nothing to cancel, and refunds are answered through the contact form.",
+  "h1": "Refunds",
+  "heroText": "Pfp Maker sells one-time packs, not subscriptions: nothing renews and there is nothing to cancel. If a pack did not do what this page and the [pricing page](/pricing/) said, write to us and we will make it right.",
+  "ctas": [
+    {
+      "label": "Open the pricing page",
+      "href": "/pricing/",
+      "primary": false
+    }
+  ],
+  "sections": [
+    {
+      "id": "what-qualifies",
+      "title": "What qualifies for a refund",
+      "body": "A pack that failed to unlock your high-resolution exports, was purchased twice by mistake, or was bought in error within a short time of purchase. Say what happened and include the email address you paid with and the pack you bought, through the [contact form](/contact/)."
+    },
+    {
+      "id": "how-it-works",
+      "title": "How a refund works",
+      "body": "Refunds are handled by hand by the owner, which is slower than a big company but means a person reads your case. Approved refunds go back through the original payment method. If a request is refused, you are told why in the reply."
+    }
+  ],
+  "faq": [
+    {
+      "question": "Do I need to cancel anything?",
+      "answer": "No. Packs are one-time purchases, so there is no subscription to cancel and no renewal to stop. If you see a charge you did not expect, write through the contact form with the email you paid with and it will be traced."
+    }
+  ],
+  "schema": {
+    "@context": "https://schema.org",
+    "@type": "Article",
+    "name": "Refunds",
+    "publisher": {
+      "@type": "Organization",
+      "name": "Pfp Maker"
+    }
+  }
+}

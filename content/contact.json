@@ -1,0 +1,44 @@
+{
+  "title": "Contact Pfp Maker – Write the Owner",
+  "description": "Reach the owner of Pfp Maker through the message form: a wrong avatar result, a missing style, a pack or billing question, or a privacy request.",
+  "h1": "Contact Pfp Maker",
+  "heroText": "Pfp Maker is read by the person who runs it. Use the form below and you will get a real answer, from the same person who built the tool.",
+  "ctas": [
+    {
+      "label": "Back to the avatar tool",
+      "href": "/",
+      "primary": true
+    }
+  ],
+  "sections": [
+    {
+      "id": "what-to-write",
+      "title": "What to include",
+      "body": "Tell us what you were making, so the answer can be specific. A wrong result needs the style you picked and the result you expected; a payment question needs the email you paid with; a privacy request just needs to say what you want removed."
+    },
+    {
+      "id": "what-this-site-cannot-help-with",
+      "title": "What the site cannot help with",
+      "body": "Pfp Maker cannot recover a download link after your session is gone if no pack was purchased, cannot troubleshoot problems inside Discord, TikTok or any other platform, and cannot give advice on someone else's avatar tools. Everything about this site's own tool, from a [watercolor avatar](/styles/) that came out wrong to a [matching avatars](/couple-pfp-maker/) set that will not download, is fair game."
+    }
+  ],
+  "faq": [
+    {
+      "question": "My avatar came out wrong. What should I send?",
+      "answer": "Include the style you picked, the photo you uploaded (a rough description is fine if you prefer), and the result you expected instead. A screenshot of the result helps most. Send it through the form above and you will get a real reply from the person who runs Pfp Maker."
+    },
+    {
+      "question": "I paid for a pack and something went wrong.",
+      "answer": "Use the form and include the email address you paid with, which pack you bought, and what did not unlock. If it is a [refund](/refund/) question, that page explains what to send so it can be sorted quickly."
+    }
+  ],
+  "schema": {
+    "@context": "https://schema.org",
+    "@type": "Article",
+    "name": "Contact Pfp Maker",
+    "publisher": {
+      "@type": "Organization",
+      "name": "Pfp Maker"
+    }
+  }
+}

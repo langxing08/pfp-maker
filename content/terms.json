@@ -1,0 +1,33 @@
+{
+  "title": "Terms of Use – Pfp Maker",
+  "description": "The plain terms of Pfp Maker: what you may upload, what you may do with your avatars, and how one-time purchases work.",
+  "h1": "Terms of Use",
+  "heroText": "These are the plain terms of Pfp Maker, an independent site run by its owner. By using the site you agree to them.",
+  "ctas": [],
+  "sections": [
+    {
+      "id": "your-uploads",
+      "title": "Your uploads",
+      "body": "Upload only photos you have the right to use. Avatars made from your own selfie belong to you, and you may use them on your profiles wherever you like. Do not upload other people's photos to make their likeness without their consent."
+    },
+    {
+      "id": "purchases",
+      "title": "Purchases",
+      "body": "One-time packs unlock high-resolution exports and are paid once; there is no subscription and nothing renews. Pack purchases are handled by a payment provider, and [refund requests](/refund/) are answered through the contact form."
+    },
+    {
+      "id": "independence",
+      "title": "Independence",
+      "body": "Pfp Maker is not affiliated with, endorsed by or sponsored by Discord, Instagram, TikTok, WhatsApp, X or any game. Those names are used only to describe the platform sizes the tool crops for. The site is provided as is, without warranty; the owner's liability is limited to what you paid the site."
+    }
+  ],
+  "schema": {
+    "@context": "https://schema.org",
+    "@type": "Article",
+    "name": "Terms of Use",
+    "publisher": {
+      "@type": "Organization",
+      "name": "Pfp Maker"
+    }
+  }
+}

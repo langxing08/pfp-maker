@@ -1,0 +1,16 @@
+{
+  "name": "PFP Maker",
+  "short_name": "PFP Maker",
+  "description": "Shipsite generated site for pfp maker",
+  "start_url": "/",
+  "display": "browser",
+  "background_color": "#ddf247",
+  "theme_color": "#ddf247",
+  "icons": [
+    {
+      "src": "/favicon.svg",
+      "type": "image/svg+xml",
+      "sizes": "any"
+    }
+  ]
+}

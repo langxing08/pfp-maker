@@ -1,0 +1,566 @@
+{
+  "title": "PFP Maker",
+  "description": "Shipsite generated site for pfp maker",
+  "brandName": "PFP Maker",
+  "domain": "pfp-maker.shipsite-preview.dev",
+  "language": "en",
+  "locales": [],
+  "routes": [
+  {
+    "path": "/",
+    "contentKey": "home",
+    "title": "PFP Maker",
+    "description": "",
+    "index": true,
+    "canonical": "/",
+    "navLabel": "Home",
+    "routeArchetype": "article_guide",
+    "indexPolicy": "index",
+    "publicExposure": true,
+    "routeCompositionRequired": true,
+    "compositionIdOrTemplateFamily": null,
+    "coverageMode": "inherited_template",
+    "representativeScreenId": null,
+    "designIrHash": null,
+    "requiredStates": [
+      "ready"
+    ],
+    "requiredActions": [
+      "navigate_context",
+      "follow_contextual_cta"
+    ],
+    "copyContractRef": "copy:14a8e0c814231601a4820d152c19f433f06291e3d9b2536b36aec7a83a84bb36",
+    "verdict": "not_applicable",
+    "lastModified": "2026-12-25"
+  },
+  {
+    "path": "/contact/",
+    "contentKey": "contact",
+    "title": "Contact Pfp Maker – Write the Owner",
+    "description": "Reach the owner of Pfp Maker through the message form: a wrong avatar result, a missing style, a pack or billing question, or a privacy request.",
+    "index": true,
+    "canonical": "/contact/",
+    "coverageMode": "inherited_template",
+    "publicExposure": true,
+    "routeArchetype": "article_guide",
+    "indexPolicy": "index",
+    "routeCompositionRequired": true,
+    "compositionIdOrTemplateFamily": "route:/contact/",
+    "representativeScreenId": null,
+    "designIrHash": "c4748b6167159d71ed3e6310b8f16f0ffd4ef598840b6f8e8c38c268148f145d",
+    "requiredStates": [
+      "ready"
+    ],
+    "requiredActions": [
+      "navigate_context",
+      "follow_contextual_cta"
+    ],
+    "copyContractRef": "copy:a14d6e2a9a6c5e63d72def64d397f15b87c33505794921b1903b8efcfbe9036e",
+    "verdict": "not_applicable",
+    "lastModified": "2026-12-25"
+  },
+  {
+    "path": "/pricing/",
+    "contentKey": "pricing",
+    "title": "Pfp Maker Pricing – One-Time Packs, No Subscription",
+    "description": "Free watermarked previews, or a one-time pack for HD avatar exports. See Starter Pack and Creator Pack prices, what each unlocks, and billing answers.",
+    "index": true,
+    "canonical": "/pricing/",
+    "routeArchetype": "pricing",
+    "coverageMode": "direct_screen",
+    "publicExposure": true,
+    "indexPolicy": "index",
+    "routeCompositionRequired": true,
+    "compositionIdOrTemplateFamily": "route:/pricing/",
+    "representativeScreenId": null,
+    "designIrHash": "14b4693663e3dd4d27099bacc0def415c82e2ae76d771393797931a1b9a16ec3",
+    "requiredStates": [
+      "plans_ready",
+      "checkout_unavailable_or_removed"
+    ],
+    "requiredActions": [
+      "inspect_plan_limits",
+      "select_plan_or_contact"
+    ],
+    "copyContractRef": "copy:dcb0fc84c5de3b824b77e146fe54080586229cf02f45bbcc792d7e5eaf1bb1fa",
+    "verdict": "not_applicable",
+    "lastModified": "2026-12-25"
+  },
+  {
+    "path": "/privacy/",
+    "contentKey": "privacy",
+    "title": "Privacy – Pfp Maker",
+    "description": "How Pfp Maker handles your selfie, the avatar you make from it, and the data a purchase creates. How to ask for deletion.",
+    "index": true,
+    "canonical": "/privacy/",
+    "routeArchetype": "legal",
+    "coverageMode": "inherited_template",
+    "publicExposure": true,
+    "indexPolicy": "index",
+    "routeCompositionRequired": true,
+    "compositionIdOrTemplateFamily": null,
+    "representativeScreenId": null,
+    "designIrHash": null,
+    "requiredStates": [
+      "ready"
+    ],
+    "requiredActions": [
+      "navigate_document",
+      "return_to_product"
+    ],
+    "copyContractRef": "copy:2507e4962a33eda844b345c88ec99f422bc3b69f64725517209ca2c4dd163196",
+    "verdict": "not_applicable",
+    "lastModified": "2026-12-25"
+  },
+  {
+    "path": "/terms/",
+    "contentKey": "terms",
+    "title": "Terms of Use – Pfp Maker",
+    "description": "The plain terms of Pfp Maker: what you may upload, what you may do with your avatars, and how one-time purchases work.",
+    "index": true,
+    "canonical": "/terms/",
+    "routeArchetype": "legal",
+    "coverageMode": "inherited_template",
+    "publicExposure": true,
+    "indexPolicy": "index",
+    "routeCompositionRequired": true,
+    "compositionIdOrTemplateFamily": null,
+    "representativeScreenId": null,
+    "designIrHash": null,
+    "requiredStates": [
+      "ready"
+    ],
+    "requiredActions": [
+      "navigate_document",
+      "return_to_product"
+    ],
+    "copyContractRef": "copy:caf43dff62e4283228d9ae7e7698f8aaa8a4e7fe0d36fea1b2ae52603de15137",
+    "verdict": "not_applicable",
+    "lastModified": "2026-12-25"
+  },
+  {
+    "path": "/cookies/",
+    "contentKey": "cookies",
+    "title": "Cookies – Pfp Maker",
+    "description": "The cookies Pfp Maker sets: what keeps the tool working between steps, and what analytics measures. Nothing here tracks you across other sites.",
+    "index": true,
+    "canonical": "/cookies/",
+    "routeArchetype": "legal",
+    "coverageMode": "inherited_template",
+    "publicExposure": true,
+    "indexPolicy": "index",
+    "routeCompositionRequired": true,
+    "compositionIdOrTemplateFamily": null,
+    "representativeScreenId": null,
+    "designIrHash": null,
+    "requiredStates": [
+      "ready"
+    ],
+    "requiredActions": [
+      "navigate_document",
+      "return_to_product"
+    ],
+    "copyContractRef": "copy:1b41123ffc36a4e51c87a7f00f9a676fd19aff2f45ede9aa921da9b2b6622fa4",
+    "verdict": "not_applicable",
+    "lastModified": "2026-12-25"
+  },
+  {
+    "path": "/refund/",
+    "contentKey": "refund",
+    "title": "Refunds – Pfp Maker",
+    "description": "Refund and cancellation terms for Pfp Maker's one-time packs. Nothing renews, so there is nothing to cancel, and refunds are answered through the contact form.",
+    "index": true,
+    "canonical": "/refund/",
+    "routeArchetype": "legal",
+    "coverageMode": "inherited_template",
+    "publicExposure": true,
+    "indexPolicy": "index",
+    "routeCompositionRequired": true,
+    "compositionIdOrTemplateFamily": null,
+    "representativeScreenId": null,
+    "designIrHash": null,
+    "requiredStates": [
+      "ready"
+    ],
+    "requiredActions": [
+      "navigate_document",
+      "return_to_product"
+    ],
+    "copyContractRef": "copy:34e0443b6f1669da9c8885d33906b5c79a45c5819ffc91521b1ad047fdaab602",
+    "verdict": "not_applicable",
+    "lastModified": "2026-12-25"
+  }
+],
+  "nav": [
+  {
+    "label": "Pricing",
+    "href": "/pricing/"
+  }
+],
+  "navGroups": [],
+  "navMore": [],
+  "design": {
+  "background": "#ddf247",
+  "surface": "#ffffff",
+  "text": "#14170b",
+  "accent": "#14170b",
+  "font": "system-ui, sans-serif"
+},
+  "visual": {
+  "layoutArchetype": "one centred booth column: a single wide tool card on a flat",
+  "navigationModel": "header: strip mark and name left, four look-alike links grou",
+  "heroComposition": "one compact ink Anton line centred, nothing above the tool;",
+  "radiusFamily": "one family: 12px on controls and inputs, 20px on the booth c",
+  "buttonGeometry": "flat ink fill with lime label, 48px minimum height, pressed",
+  "surfaceTreatment": "surfaces are white fills one clean step from the lime ground",
+  "backgroundTexture": "none — the ground stays one flat acid lime; the strip's whit",
+  "dataDisplay": "sizes and prices as plain rows in surface fills, no hairline",
+  "iconLanguage": "no icon tiles; the one recurring glyph is the three-circle s",
+  "sectionSequence": [
+    "tool",
+    "how-it-works",
+    "styles",
+    "free-no-ai",
+    "faq",
+    "get-started"
+  ],
+  "density": "comfortable",
+  "motion": "subtle",
+  "motionMotifs": [
+    "the strip's crops slide in as each size renders",
+    "preset chips press down one tone on select",
+    "the primary button's label names the missing input while not"
+  ],
+  "typeScale": 1.33,
+  "headingWeight": 400,
+  "headingCase": "none",
+  "contentMeasure": 72,
+  "maxWidth": 1120,
+  "colors": {
+    "background": "#ddf247",
+    "surface": "#ffffff",
+    "text": "#14170b",
+    "accent": "#14170b",
+    "secondary": "#0e6b4f",
+    "gradient": {
+      "angle": 150,
+      "from": "#c5d840",
+      "to": "#a1b035"
+    },
+    "font": "'Atkinson Hyperlegible', 'Segoe UI', sans-serif",
+    "headingFont": "'Anton', 'Arial Black', sans-serif"
+  },
+  "variantDefaults": {
+    "hero": "H1 alone above the tool; no eyebrow, badge, picture or parag",
+    "faq": "single-column questions that open to answers",
+    "tool": "one bounded white booth card; inputs and platform chips left",
+    "primary": "flat ink fill #14170B with lime #DDF247 label, 48px tall, 12",
+    "input": "white fill, 2px ink edge, 44px+, ink border on focus",
+    "select": "same fill and edge as inputs, appearance:none with a custom",
+    "secondary": "underlined quiet text link in ink on the ground, 24px+ click",
+    "upload": "full-width drop zone inside the booth card: white fill with",
+    "text": "white fill, 2px ink edge, 44px min height, ink outline on fo",
+    "slider": "8px track one tone step from white, 24px ink thumb, current"
+  },
+  "aestheticDirection": "sticker booth — acid-lime field, ink type, circular-crop mot",
+  "customDialect": {
+    "space": {
+      "related": 1,
+      "group": 1.1,
+      "section": 1.25
+    },
+    "headingTracking": "0.01em",
+    "displayFloorBoost": 1.1,
+    "textureOpacity": 0,
+    "motion": {
+      "duration": 0.8,
+      "distance": 1,
+      "ease": "cubic-bezier(0.3,0,0.2,1)"
+    }
+  },
+  "firstScreenBrief": "",
+  "brandVoice": {
+    "headline": "Your face, their size, zero uploads.",
+    "lede": "Drop in a selfie and leave with a circular avatar cut to your platform's exact size — free, no sign-up, nothing uploaded."
+  },
+  "signatureObject": "",
+  "subjectInventory": []
+},
+  "composition": {
+  "root": {
+    "type": "shell",
+    "children": [
+      {
+        "type": "nav"
+      },
+      {
+        "type": "hero",
+        "variant": "one compact ink Anton line centred, reading as the tool's na",
+        "source": "tool"
+      },
+      {
+        "type": "prose",
+        "source": "how-it-works"
+      },
+      {
+        "type": "cards",
+        "variant": "preset tiles, each led by a circular sample swatch drawn in",
+        "source": "styles",
+        "span": 12
+      },
+      {
+        "type": "row",
+        "children": [
+          {
+            "type": "group",
+            "span": 7,
+            "children": [
+              {
+                "type": "prose",
+                "source": "free-no-ai"
+              }
+            ]
+          },
+          {
+            "type": "group",
+            "span": 5,
+            "children": [
+              {
+                "type": "media",
+                "variant": "attributed photo in the strip-frame treatment",
+                "source": "free-no-ai"
+              }
+            ]
+          }
+        ]
+      },
+      {
+        "type": "faq",
+        "variant": "single-column questions that open to answers",
+        "source": "faq"
+      },
+      {
+        "type": "actions",
+        "variant": "one closing action in the tool's own verb, linking back to #",
+        "source": "get-started"
+      },
+      {
+        "type": "footer"
+      }
+    ]
+  }
+},
+  "routeCompositions": {
+  "/pricing/": {
+    "root": {
+      "type": "shell",
+      "children": [
+        {
+          "type": "nav"
+        },
+        {
+          "type": "hero",
+          "variant": "one compact ink headline over the cards",
+          "source": "plans"
+        },
+        {
+          "type": "cards",
+          "variant": "three columns: Free, Starter Pack $4, Creator Pack $9, one-t",
+          "source": "plans"
+        },
+        {
+          "type": "table",
+          "variant": "grouped comparison rows, recommended column tinted",
+          "source": "comparison",
+          "mobilePresentation": "cards"
+        },
+        {
+          "type": "faq",
+          "source": "faq"
+        },
+        {
+          "type": "footer"
+        }
+      ]
+    }
+  },
+  "/contact/": {
+    "root": {
+      "type": "shell",
+      "children": [
+        {
+          "type": "nav"
+        },
+        {
+          "type": "prose",
+          "source": "what-to-write",
+          "emphasis": "lead"
+        },
+        {
+          "type": "prose",
+          "source": "what-this-site-cannot-help-with"
+        },
+        {
+          "type": "footer"
+        }
+      ]
+    }
+  }
+},
+  "capabilities": [],
+  "toolSpecs": [],
+  "runtimeRequirements": {"requiresCapability":false,"requiredCapabilityOperations":[],"requiresAuth":true,"requiresBilling":false},
+  "publicSalesAllowed": false,
+  "freeFirstLaunch": {"reason":"no_domain","deferred":["own_domain","google_sign_in"],"reviewPricing":true},
+  "runtimePrivacy": {"analytics":"aggregate","requiresConsent":false},
+  "demandSelectionHash": "e7c11dc846cea75f35e5988776b641ad5aff05bd4f7eab2055e8a1f09d0ee8fc",
+  "assetPlan": [
+  {
+    "path": "/images/entities/price-row.svg",
+    "subject": "Price",
+    "purpose": "",
+    "alt": "Price",
+    "source": "ai-generated-original",
+    "sourcePage": null,
+    "license": "ai-generated-original",
+    "attribution": "",
+    "kind": "decorative",
+    "role": "entity-icon",
+    "route": null,
+    "sectionId": null,
+    "recordKey": "price-row",
+    "generatedSvg": null,
+    "generationPrompt": null,
+    "fallbackQuery": null
+  },
+  {
+    "path": "/images/entities/exports-row.svg",
+    "subject": "HD exports",
+    "purpose": "",
+    "alt": "HD exports",
+    "source": "ai-generated-original",
+    "sourcePage": null,
+    "license": "ai-generated-original",
+    "attribution": "",
+    "kind": "decorative",
+    "role": "entity-icon",
+    "route": null,
+    "sectionId": null,
+    "recordKey": "exports-row",
+    "generatedSvg": null,
+    "generationPrompt": null,
+    "fallbackQuery": null
+  },
+  {
+    "path": "/images/entities/per-export-row.svg",
+    "subject": "Price per HD export",
+    "purpose": "",
+    "alt": "Price per HD export",
+    "source": "ai-generated-original",
+    "sourcePage": null,
+    "license": "ai-generated-original",
+    "attribution": "",
+    "kind": "decorative",
+    "role": "entity-icon",
+    "route": null,
+    "sectionId": null,
+    "recordKey": "per-export-row",
+    "generatedSvg": null,
+    "generationPrompt": null,
+    "fallbackQuery": null
+  },
+  {
+    "path": "/images/entities/watermark-row.svg",
+    "subject": "Watermark on exports",
+    "purpose": "",
+    "alt": "Watermark on exports",
+    "source": "ai-generated-original",
+    "sourcePage": null,
+    "license": "ai-generated-original",
+    "attribution": "",
+    "kind": "decorative",
+    "role": "entity-icon",
+    "route": null,
+    "sectionId": null,
+    "recordKey": "watermark-row",
+    "generatedSvg": null,
+    "generationPrompt": null,
+    "fallbackQuery": null
+  },
+  {
+    "path": "/images/entities/subscription-row.svg",
+    "subject": "Subscription",
+    "purpose": "",
+    "alt": "Subscription",
+    "source": "ai-generated-original",
+    "sourcePage": null,
+    "license": "ai-generated-original",
+    "attribution": "",
+    "kind": "decorative",
+    "role": "entity-icon",
+    "route": null,
+    "sectionId": null,
+    "recordKey": "subscription-row",
+    "generatedSvg": null,
+    "generationPrompt": null,
+    "fallbackQuery": null
+  }
+],
+  "recipeCss": ":root{--background:#DDF247;--surface:#FFFFFF;--surface-alt:#F2FBD0;--text:#14170B;--accent:#14170B;--on-accent:#DDF247;--secondary:#0E6B4F;--line:#14170B;--radius:12px;--radius-lg:20px}html{background:var(--background);color:var(--text);font-family:'Atkinson Hyperlegible','Segoe UI',sans-serif;font-size:17px;line-height:1.55}h1,h2,h3{font-family:'Anton','Arial Black',sans-serif;font-weight:400;letter-spacing:.01em;text-wrap:balance}.ss-primary{background:var(--accent);color:var(--on-accent);border:0;border-radius:var(--radius);min-height:48px;font-weight:700}.ss-primary[aria-disabled='true']{opacity:.45;cursor:not-allowed}.ss-primary:hover{background:#2A2E18}.ss-primary:active{background:#3A3E20}.ss-secondary{text-decoration:underline;color:var(--text);min-height:44px}a:focus-visible,button:focus-visible,summary:focus-visible,input:focus-visible,select:focus-visible{outline:2px solid var(--text);outline-offset:2px}.ss-tool{background:var(--surface);border-radius:var(--radius-lg)}input,select,textarea{background:var(--surface);border:2px solid var(--text);border-radius:var(--radius);min-height:44px}details.ss-tool-more summary{color:var(--secondary);min-height:44px}::selection{background:var(--text);color:var(--on-accent)}@media (prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}",
+  "qualityContractVersion": "site-factory-v2.1@2.1.0",
+  "runtimeCapabilityTruth": {
+  "executableCapabilityIds": [],
+  "authE2E": false,
+  "billingE2E": false,
+  "backendMode": "WORKER_REQUIRED"
+},
+  "fontLinks": ["https://fonts.googleapis.com/css2?family=Atkinson+Hyperlegible:wght@400;700&display=swap","https://fonts.googleapis.com/css2?family=Anton&display=swap"],
+  "ogImage": null,
+  "brandLogo": "/brand/logo.svg",
+  "footerGroups": [
+  {
+    "title": "Make your avatar",
+    "links": [
+      {
+        "label": "PFP Maker",
+        "href": "/"
+      }
+    ]
+  },
+  {
+    "title": "Learn",
+    "links": [
+      {
+        "label": "Contact",
+        "href": "/contact/"
+      }
+    ]
+  },
+  {
+    "title": "Packs and policies",
+    "links": [
+      {
+        "label": "Pricing",
+        "href": "/pricing/"
+      },
+      {
+        "label": "Refunds",
+        "href": "/refund/"
+      },
+      {
+        "label": "Privacy",
+        "href": "/privacy/"
+      },
+      {
+        "label": "Terms",
+        "href": "/terms/"
+      },
+      {
+        "label": "Cookies",
+        "href": "/cookies/"
+      }
+    ]
+  }
+],
+  "footerNote": "PFP Maker is an independent site and is not affiliated with Discord, Instagram, TikTok, X or any game. Free exports carry a small watermark; pack purchases are one-time and refunds follow the refund policy."
+}

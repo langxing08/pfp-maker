@@ -1,0 +1,31 @@
+{
+ "collection": "styles",
+ "observedAt": "2026-12-25T14:42:51.337Z",
+ "recordCount": 1,
+ "records": [
+  {
+   "name": "AI Headshots",
+   "fields": {
+    "description": "AI-generated headshots that look exactly like you and appear realistic",
+    "input": "Upload a single selfie, front-facing shots in good light work best; PNG or JPG up to 10 MB each",
+    "time-to-generate": "Ready in ~20 seconds",
+    "style-count": "400+ styles with presets for outfit, backdrop, pose and face expression",
+    "photographer-required": "No photographer, no prep required",
+    "starting-price": "From $9, one-time purchase with credits",
+    "headshots-per-run": "120+ AI headshots to explore in a full run",
+    "credits-per-export": "~3 credits per polished headshot export",
+    "bundle-size": "240 credits in popular bundles",
+    "output-quality": "High-resolution files",
+    "use-cases": "Business profile, CV, resume, career, LinkedIn, email signatures, social profiles, conference bios, press releases, podcast thumbnails",
+    "download-formats": "1:1 square 1080×1080px, 4:5 portrait 1080×1350px, 9:16 story 1080×1920px, 14:9 landscape 1920×1080px",
+    "pose-options": "Proven professional poses applied naturally, no photographer directions needed",
+    "expression-options": "Confident, friendly, or approachable expressions",
+    "team-use": "Consistent team photos from a shared style guide without a photoshoot day",
+    "device-support": "Runs on iOS, Android, tablets, and the web in the browser with no app to install",
+    "alternative-cost": "Traditional photo studio: 1–2 weeks and $150–$600 per 1–2 usable headshots",
+    "style-categories": "Professions, outfits, and backdrops (e.g. Business Casual, Suit and Tie, Office, Library, Soft gradient, Acting, Corporate, Doctor, Executive, LinkedIn, Model, Realtor, Studio)"
+   },
+   "sourceUrl": "https://pfpmaker.com/ai-headshot-generator"
+  }
+ ]
+}
