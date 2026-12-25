@@ -597,7 +597,7 @@ textarea.form-input { min-height: 150px; resize: vertical; }
   .ss-cards[data-columns="3"].pack-cards { grid-template-columns: repeat(2, minmax(0, 1fr)); }
   .ss-cards[data-columns="3"].pack-cards > .ss-plan[data-pack="creator"] { grid-column: 1 / -1; }
 }
-.ss-cards.pack-cards .ss-plan-body { max-inline-size: 65ch; }
+.ss-cards.pack-cards .ss-plan-body { max-inline-size: 60ch; }
 
 /* The big pack price and its period read as one line: baseline, a real gap. */
 .ss-plan-amount { display: flex; align-items: baseline; flex-wrap: wrap; gap: 0.6rem; }
