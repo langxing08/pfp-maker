@@ -30,5 +30,21 @@
         "format": "webp"
       }
     ]
+  },
+  "/images/selfie-moment.png": {
+    "width": 880,
+    "height": 1117,
+    "variants": [
+      {
+        "src": "/images/derived/selfie-moment.w480.avif",
+        "width": 480,
+        "format": "avif"
+      },
+      {
+        "src": "/images/derived/selfie-moment.w480.webp",
+        "width": 480,
+        "format": "webp"
+      }
+    ]
   }
 }

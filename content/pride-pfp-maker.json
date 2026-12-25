@@ -18,12 +18,12 @@
     {
       "id": "privacy",
       "title": "Your photo stays yours",
-      "body": "The editor on this page needs no account, no email and no sign-up of any kind. Your selfie is processed entirely inside your browser — it is never uploaded to a server — and you don't have to touch any AI generation to get a finished pride avatar. Close the tab and nothing about your photo remains."
+      "body": "The editor on this page needs no account, no email and no sign-up of any kind. Your selfie is processed entirely inside your browser — it is never uploaded to a server — and you don't have to touch any AI generation to get a finished pride avatar. Close the tab and nothing about your photo remains. That is the deal a browser-based pride pfp maker ought to offer: the styling happens on your device, so wearing the ring never costs you a copy of your face."
     },
     {
       "id": "platform-export",
       "title": "The right circle for every platform",
-      "body": "Discord, Instagram, TikTok and X all crop avatars to a circle at their own sizes, and a crop that fits one can clip a rainbow ring on another. The editor exports a one-click circular crop at the correct size for each platform, so the ring shows evenly whether your avatar sits in a Discord server, a TikTok profile or a post on X."
+      "body": "Discord, Instagram, TikTok and X all crop avatars to a circle at their own sizes, and a crop that fits one can clip a rainbow ring on another. The editor exports a one-click circular crop at the correct size for each platform, so the ring shows evenly whether your avatar sits in a Discord server, a TikTok profile or a post on X. A pride pfp maker that ignores those sizes is how rainbow rings end up clipped inside small server icons, which is why every export here is measured per platform before you download it."
     },
     {
       "id": "free-vs-hd",
@@ -41,7 +41,7 @@
         },
         {
           "title": "Pick the pride ring preset",
-          "body": "The rainbow ring is pre-selected on this page. Mix it with any other style preset if you want the ring on top of another look."
+          "body": "The rainbow ring is pre-selected on this page, drawn in the six colours of the original rainbow flag ([Wikipedia: Rainbow flag](https://en.wikipedia.org/wiki/Rainbow_flag)), so it reads as pride at a glance. Mix it with any other style preset if you want the ring on top of another look."
         },
         {
           "title": "Frame the circle",
@@ -56,7 +56,7 @@
     {
       "id": "start",
       "title": "Ready when you are",
-      "body": "The editor at the top of this page is already set to the pride ring preset — scroll up, drop in your selfie and make your pride pfp now."
+      "body": "The editor at the top of this page is already set to the pride ring preset — scroll up, drop in your selfie and make your pride pfp now. Nothing to install and nothing to sign up for: the pride pfp maker runs the same in a phone browser as on a laptop."
     }
   ],
   "faq": [

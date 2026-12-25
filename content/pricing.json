@@ -27,11 +27,11 @@
         },
         {
           "title": "Starter Pack – $4 once",
-          "body": "$4 one-time. 10 HD exports, watermark removed. Suited to refreshing one or two profiles."
+          "body": "One-time payment for 10 HD exports, watermark removed. Suited to refreshing one or two profiles."
         },
         {
           "title": "Creator Pack – $9 once",
-          "body": "$9 one-time. 50 HD exports, watermark removed. The cheaper rate per export, for anyone making avatars for several profiles or a whole squad."
+          "body": "One-time payment for 50 HD exports, watermark removed. The cheaper rate per export, for anyone making avatars for several profiles or a whole squad."
         }
       ]
     },
@@ -113,7 +113,7 @@
     },
     {
       "question": "Does PFP Maker cost money per month?",
-      "answer": "No. There is no monthly plan and no subscription. The only paid items are one-time packs — $4 for 10 HD exports or $9 for 50 — and nothing renews or bills again."
+      "answer": "No. There is no monthly plan and no subscription. The only paid items are the one-time packs listed above, and nothing renews or bills again."
     },
     {
       "question": "Is this a subscription?",
@@ -199,7 +199,7 @@
               "name": "Does PFP Maker cost money per month?",
               "acceptedAnswer": {
                 "@type": "Answer",
-                "text": "No. There is no monthly plan and no subscription. The only paid items are one-time packs — $4 for 10 HD exports or $9 for 50 — and nothing renews or bills again."
+                "text": "No. There is no monthly plan and no subscription. The only paid items are the one-time packs listed above, and nothing renews or bills again."
               }
             },
             {

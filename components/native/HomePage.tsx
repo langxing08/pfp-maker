@@ -6,6 +6,7 @@
 // that hands the visitor back to the tool. The sections render in the order
 // content/home.json lists them.
 
+import { Fragment } from "react";
 import { Cards, Closing, Faq, HeroTool, Points, Section, inline } from "@/components/Layout";
 import { siteConfig } from "@/lib/site-config";
 import { SiteFooter, SiteHeader } from "@/components/site/SiteChrome";
@@ -29,6 +30,9 @@ const swatchFor = (title: string): SwatchName => {
   if (said.includes("gaming")) return "gaming";
   return "anime";
 };
+
+const formatDate = (iso: string): string =>
+  new Date(`${iso}T00:00:00Z`).toLocaleDateString("en-US", { year: "numeric", month: "long", day: "numeric", timeZone: "UTC" });
 
 /** The sample: the drawn portrait beside what the real tool makes of it. */
 function SampleSet({ strings: t }: { strings: UiStrings }) {
@@ -56,6 +60,7 @@ export default function HomePage({ route, content, config }: NativeRouteProps) {
   const faqList = (Array.isArray(content.faq) ? content.faq : []) as Array<{ q?: string; question?: string; a?: string; answer?: string }>;
   const ctas = (Array.isArray(content.ctas) ? content.ctas : []) as CtaData[];
   const closingCta = ctas[0]?.label ?? t.primaryReady;
+  const lastModified = (siteConfig.routes ?? []).find((r) => r.path === route.path)?.lastModified;
 
   return (
     <>
@@ -69,9 +74,30 @@ export default function HomePage({ route, content, config }: NativeRouteProps) {
           switch (id) {
             case "tool":
               return (
-                <Section key={id} id={id} title={section.title}>
-                  <p>{inline(section.body ?? "")}</p>
-                </Section>
+                <Fragment key={id}>
+                  <Section id={id} title={section.title}>
+                    <p>{inline(section.body ?? "")}</p>
+                  </Section>
+                  <div className="ss-section">
+                    <div className="ss-container">
+                      <figure style={{ inlineSize: "min(26rem, 100%)", marginInline: "auto" }}>
+                        <img
+                          src="/images/selfie-moment.png"
+                          alt="Robert Cornelius in an 1839 daguerreotype, the first photographic selfie"
+                          width={420}
+                          height={532}
+                          loading="lazy"
+                        />
+                        <figcaption>Robert Cornelius, 1839 — the first photographic selfie. Public domain.</figcaption>
+                      </figure>
+                      {lastModified ? (
+                        <p>
+                          Last updated <time dateTime={lastModified}>{formatDate(lastModified)}</time>.
+                        </p>
+                      ) : null}
+                    </div>
+                  </div>
+                </Fragment>
               );
             case "how-it-works":
               return (
