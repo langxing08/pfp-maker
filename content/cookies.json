@@ -1,33 +1,25 @@
 {
-  "title": "Cookies – Pfp Maker",
-  "description": "The cookies Pfp Maker sets: what keeps the tool working between steps, and what analytics measures. Nothing here tracks you across other sites.",
-  "h1": "Cookies",
-  "heroText": "Pfp Maker sets as few cookies as it can. Here is every kind, and what each one does.",
+  "title": "Cookie Policy — PFP Maker",
+  "description": "Cookie Policy for PFP Maker: data practices, commitments, and how to reach the operator.",
+  "h1": "Cookie Policy",
+  "heroText": "This page states the cookie policy for PFP Maker. Practices change only after this page is updated.",
   "ctas": [],
   "sections": [
     {
-      "id": "essential",
-      "title": "Essential cookies",
-      "body": "A small cookie keeps your session between the upload, the style picker and the download, so the tool does not lose your place when you move between steps. Without it the avatar tool cannot complete a job."
+      "id": "cookies",
+      "title": "Cookies",
+      "body": "This site uses no non-essential cookies, so no consent banner is required. If analytics or advertising cookies are ever introduced, this policy will be updated first and consent collected as described. To learn which pages help visitors, the live site counts page views and clicks in aggregate. These counts use no cookies, no visitor or session identifier and no storage on your device; individual counts are not linked to each other or to you, and browsers that send Do Not Track or Global Privacy Control are not counted."
     },
     {
-      "id": "analytics",
-      "title": "Analytics cookies",
-      "body": "Privacy-respecting analytics measures which pages are visited and whether the tool finishes, so the owner can fix what breaks. It records no cross-site identifiers and is not used to build an advertising profile."
-    },
-    {
-      "id": "managing",
-      "title": "Managing cookies",
-      "body": "You can clear or block cookies in your browser settings at any time. Blocking essential cookies breaks the tool, because it has nothing else to hold your place with."
+      "id": "non-affiliation",
+      "title": "Non-Affiliation",
+      "body": "This site is an independent, unofficial reference and is not affiliated with, sponsored by, or endorsed by any product or trademark holder it describes. All trademarks belong to their respective owners."
     }
   ],
   "schema": {
     "@context": "https://schema.org",
-    "@type": "Article",
-    "name": "Cookies",
-    "publisher": {
-      "@type": "Organization",
-      "name": "Pfp Maker"
-    }
+    "@type": "WebPage",
+    "name": "Cookie Policy",
+    "dateModified": "2026-12-25"
   }
 }

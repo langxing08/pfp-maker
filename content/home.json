@@ -46,7 +46,7 @@
       "items": [
         {
           "title": "Anime",
-          "body": "Big eyes, clean lines and soft shading, the classic anime pfp look. Its own preset page [anime pfp maker](/anime-pfp-maker/) holds the full set."
+          "body": "Big eyes, clean lines and soft shading, the classic anime pfp look."
         },
         {
           "title": "Pixel art",
@@ -62,11 +62,11 @@
         },
         {
           "title": "Pride",
-          "body": "Rainbow rings and pride flag gradients around your photo. The dedicated [pride pfp maker](/pride-pfp-maker/) page loads those presets for you."
+          "body": "Rainbow rings and pride flag gradients around your photo, loaded as one-tap presets."
         },
         {
           "title": "Gaming",
-          "body": "Bold outlines and colors that hold up next to game logos, including a set made for [Gorilla Tag players](/gorilla-tag-pfp-maker/)."
+          "body": "Bold outlines and colors that hold up next to game logos, including a set made for Gorilla Tag players."
         }
       ]
     },
@@ -119,7 +119,7 @@
     },
     {
       "question": "Can two of us get matching avatars?",
-      "answer": "Yes. Pick the same style and border on both photos and you get a matched set. The [couple pfp maker](/couple-pfp-maker/) page is set up for exactly that, and works for squads and teammates too."
+      "answer": "Yes. Pick the same style and border on both photos and you get a matched set. That works for squads and teammates too."
     }
   ],
   "schema": {

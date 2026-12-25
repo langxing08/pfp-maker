@@ -21,6 +21,8 @@ binding = "CF_VERSION_METADATA"
 [vars]
 NEXT_PUBLIC_SITE_URL = "https://prj-e4c514fa-336-pfp-maker.shipsite-preview.dev"
 SHIPSITE_ENVIRONMENT = "production"
+SHIPSITE_PROJECT_ID = "prj_e4c514fa-336"
+PACKS_ON_SALE = "false"
 
 [env.preview]
 name = "pfp-maker-preview"
@@ -41,6 +43,15 @@ binding = "CF_VERSION_METADATA"
 [env.preview.vars]
 NEXT_PUBLIC_SITE_URL = "https://prj-e4c514fa-336-pfp-maker.shipsite-preview.dev"
 SHIPSITE_ENVIRONMENT = "preview"
+SHIPSITE_PROJECT_ID = "prj_e4c514fa-336"
+PACKS_ON_SALE = "false"
+
+# The site's own D1: preview data stays isolated from production buyers.
+[[env.preview.d1_databases]]
+binding = "DB"
+database_name = "pfp-maker-preview-db"
+database_id = "8bb7e948-904f-4d01-bd8f-ce8a857a4752"
+migrations_dir = "migrations"
 
 [env.production]
 name = "pfp-maker"
@@ -59,5 +70,14 @@ enabled = true
 binding = "CF_VERSION_METADATA"
 
 [env.production.vars]
-NEXT_PUBLIC_SITE_URL = "https://prj-e4c514fa-336-pfp-maker.shipsite-preview.dev"
+NEXT_PUBLIC_SITE_URL = "https://pfp-maker.dennis-donght.workers.dev"
 SHIPSITE_ENVIRONMENT = "production"
+SHIPSITE_PROJECT_ID = "prj_e4c514fa-336"
+PACKS_ON_SALE = "false"
+
+# Production buyers' own database, separate from the preview's QA data.
+[[env.production.d1_databases]]
+binding = "DB"
+database_name = "pfp-maker-db"
+database_id = "068118c4-e50b-4a3b-8830-0429b5443c5e"
+migrations_dir = "migrations"

@@ -1,45 +1,737 @@
 @import "tailwindcss";
 @import "./frame-theme.css";
+@import "../public/fonts/fonts.css";
 
-/* This site's stylesheet. It is the site's own file: its engineer writes the
-   look here (the :root colour, font, radius and motion values, the base
-   styles, anything else). The geometry is the platform's: app/frame.css
-   (imported first, by app/layout.tsx and components/Layout.tsx) sets the
-   page's lines, the spacing and type scale and the control sizes, and the
-   line above adds its names beside Tailwind's own (p-group, gap-related,
-   text-2, max-w-content; app/frame-theme.css lists them). The block below names Tailwind colour and
-   radius utilities after the site's CSS variables (bg-accent → var(--accent),
-   rounded-control → var(--radius-control), …); a variable the site does not
-   define paints nothing. Rename, extend or delete it as the design needs. */
-@theme inline {
-  --color-background: var(--background);
-  --color-surface: var(--surface);
-  --color-surface-alt: var(--surface-alt);
-  --color-foreground: var(--text);
-  --color-muted: var(--text-muted);
-  --color-line: var(--line);
-  --color-accent: var(--accent);
-  --color-accent-ink: var(--accent-ink);
-  --color-on-accent: var(--on-accent);
-  --color-accent-soft: var(--accent-soft);
-  --color-accent-line: var(--accent-line);
-  --color-secondary: var(--secondary);
-  --color-secondary-ink: var(--secondary-ink);
-  --color-secondary-soft: var(--secondary-soft);
-  --color-secondary-line: var(--secondary-line);
-  --color-ok: var(--ok);
-  --color-warn: var(--warn);
-  --color-bad: var(--bad);
-  --color-ok-ink: var(--ok-ink);
-  --color-warn-ink: var(--warn-ink);
-  --color-bad-ink: var(--bad-ink);
-  --color-ok-soft: var(--ok-soft);
-  --color-warn-soft: var(--warn-soft);
-  --color-bad-soft: var(--bad-soft);
-  --color-ok-line: var(--ok-line);
-  --color-warn-line: var(--warn-line);
-  --color-bad-line: var(--bad-line);
+/* ————————————————————————————————————————————————————————————————
+   PFP Maker — the sticker booth.
+   Acid-lime field, ink type, white booth card; the photobooth strip
+   of circular crops is the one recurring motif. Palette, type and
+   control states follow the approved design contract
+   (.shipsite/plan/design-direction.md).
+   ———————————————————————————————————————————————————————————————— */
 
-  --radius-panel: var(--radius);
-  --radius-control: var(--radius-control);
+:root {
+  /* The design contract's colours */
+  --ground: #ddf247;
+  --surface: #ffffff;
+  --surface-alt: #f2fbd0;
+  --ink: #14170b;
+  --ink-hover: #2a2e18;
+  --ink-active: #3a3e20;
+  --muted: #4a4f38;
+  --accent: #14170b;
+  --on-accent: #ddf247;
+  --secondary: #0e6b4f;
+  --line: #14170b;
+  /* Names the layout kit and the account area read */
+  --text: #14170b;
+  --text-muted: #4a4f38;
+  --radius: 12px;
+  /* Type */
+  --font-text: "Atkinson Hyperlegible", "Segoe UI", sans-serif;
+  --font-display: "Anton", "Arial Black", sans-serif;
+  /* Shape and motion */
+  --radius-control: 12px;
+  --radius-booth: 20px;
+  --motion-fast: 140ms cubic-bezier(0.3, 0, 0.2, 1);
+  --motion-slow: 620ms cubic-bezier(0.3, 0, 0.2, 1);
+}
+
+/* ————— Base ————— */
+
+html {
+  color-scheme: light;
+  scroll-behavior: smooth;
+}
+
+body {
+  margin: 0;
+  overflow-x: clip;
+  background: var(--ground);
+  color: var(--text);
+  font-family: var(--font-text);
+  font-size: 1.0625rem;
+  line-height: 1.55;
+  -webkit-font-smoothing: antialiased;
+  text-rendering: optimizeLegibility;
+}
+
+h1, h2, h3, h4 {
+  font-family: var(--font-display);
+  font-weight: 400;
+  letter-spacing: 0.01em;
+  line-height: 1.08;
+  margin: 0 0 0.6em;
+  text-wrap: balance;
+}
+
+h1 { font-size: clamp(2.1rem, 1.3rem + 2.7vw, 3rem); }
+h2 { font-size: clamp(1.6rem, 1.2rem + 1.4vw, 2.2rem); }
+h3 { font-size: 1.3rem; line-height: 1.18; }
+
+/* The kit's sections set their own heading sizes; keep the family on them. */
+.ss-section h1, .ss-section h2, .ss-section h3, .ss-section h4 {
+  font-family: var(--font-display);
+  font-weight: 400;
+  letter-spacing: 0.01em;
+}
+
+p { margin: 0 0 1em; }
+p:last-child { margin-bottom: 0; }
+
+a { color: inherit; }
+p a, li a, .ss-faq-answer a, dd a {
+  color: inherit;
+  text-decoration: underline;
+  text-decoration-thickness: 2px;
+  text-underline-offset: 3px;
+}
+p a:hover, li a:hover { color: var(--secondary); }
+
+img, svg, video { max-width: 100%; height: auto; }
+
+::selection { background: var(--ink); color: var(--on-accent); }
+
+:focus-visible {
+  outline: 2px solid var(--ink);
+  outline-offset: 2px;
+}
+
+/* ————— Skip link (the site's own; the platform adds none) ————— */
+
+.ss-skip {
+  position: absolute;
+  left: 16px;
+  top: -64px;
+  z-index: 100;
+  padding: 12px 18px;
+  border-radius: var(--radius-control);
+  background: var(--ink);
+  color: var(--on-accent);
+  font-weight: 700;
+  text-decoration: none;
+  transition: top var(--motion-fast);
+}
+.ss-skip:focus { top: 12px; }
+
+/* ————— Header: quiet chrome on the lime ground ————— */
+
+.ss-header { background: transparent; }
+
+.ss-brand {
+  display: inline-flex;
+  align-items: center;
+  gap: 10px;
+  font-family: var(--font-display);
+  font-size: 1.3rem;
+  letter-spacing: 0.02em;
+  color: var(--ink);
+  text-decoration: none;
+}
+.ss-brand-mark img { border-radius: 10px; display: block; }
+.ss-brand:hover .ss-brand-name { text-decoration: underline 2px; text-underline-offset: 4px; }
+
+.ss-header-nav a {
+  display: inline-block;
+  padding: 10px 14px;
+  border-radius: 10px;
+  font-weight: 600;
+  line-height: 1.4;
+  text-decoration: none;
+  transition: background var(--motion-fast);
+}
+.ss-header-nav a:hover { background: rgb(20 23 11 / 0.08); }
+.ss-header-nav a[aria-current="page"] {
+  background: var(--ink);
+  color: var(--on-accent);
+}
+
+/* The phone drawer really floats, so it alone carries a shadow. */
+.ss-header-menu summary { cursor: pointer; }
+.ss-header-drawer {
+  background: var(--surface);
+  border-radius: var(--radius-control);
+  box-shadow: 0 12px 32px rgb(20 23 11 / 0.18);
+  padding: 8px;
+}
+.ss-header-drawer a {
+  display: block;
+  padding: 11px 14px;
+  border-radius: 10px;
+  font-weight: 600;
+  text-decoration: none;
+}
+.ss-header-drawer a:hover { background: var(--surface-alt); }
+
+@media (max-width: 480px) {
+  .ss-brand { font-size: 1.15rem; }
+}
+
+/* ————— Hero: one compact line, the booth under it ————— */
+
+.hero { padding-block: var(--space-m, 2rem) var(--space-l, 3rem); }
+.hero-title {
+  max-width: 24ch;
+  margin: 0 auto 0.7em;
+  text-align: center;
+}
+.hero-intro {
+  max-width: 66ch;
+  margin: 1.4rem auto 0;
+  text-align: center;
+  font-size: 1.125rem;
+  color: var(--muted);
+  text-wrap: pretty;
+}
+/* ————— Kit alignment: the booth rides the kit's ToolFrame DOM ————— */
+
+/* ————— The booth card (the tool) ————— */
+
+.booth {
+  background: var(--surface);
+  border-radius: var(--radius-booth);
+  padding: clamp(1.1rem, 2.6vw, 2rem);
+  max-width: 1040px;
+  margin-inline: auto;
+  text-align: left;
+}
+/* The kit gives .ss-tool inline-size containment, so nothing here may size a track from content: the booth is a
+   plain painted block and every grid inside it takes a definite fr width of the part it sits in. */
+.booth > .ss-tool-body { grid-template-columns: minmax(0, 1fr); }
+.booth-form { display: grid; gap: 1.05rem; min-width: 0; }
+.booth-stage, .booth-side { display: grid; gap: 0.9rem; min-width: 0; align-content: start; }
+@media (min-width: 900px) {
+  /* The photobooth panel: the picture window on the left, the control column on the right. */
+  .booth-form { grid-template-columns: minmax(0, 1.15fr) minmax(0, 0.85fr); }
+}
+.booth-result { display: grid; gap: 0.8rem; align-content: start; min-width: 0; }
+
+.booth-field { display: grid; gap: 0.4rem; }
+.booth-label { font-weight: 700; font-size: 0.9375rem; }
+
+/* Drop zone: dashed at rest, solid while a file drags over */
+.booth-drop {
+  border: 2px dashed var(--ink);
+  border-radius: var(--radius-control);
+  background: var(--surface);
+  padding: clamp(1.1rem, 3vw, 1.6rem);
+  display: grid;
+  justify-items: center;
+  gap: 0.45rem;
+  text-align: center;
+  transition: background var(--motion-fast), border-style var(--motion-fast);
+}
+.booth-drop.is-over { background: var(--surface-alt); border-style: solid; }
+.booth-stage > .booth-drop { min-block-size: clamp(11rem, 22svh, 19rem); align-content: center; }
+.booth-drop.has-file { border-style: solid; background: var(--surface-alt); min-block-size: 0; }
+@media (min-width: 900px) {
+  .booth-stage > .booth-drop:not(.has-file) { min-block-size: clamp(14rem, 40svh, 26rem); }
+}
+.booth-drop-title { font-weight: 700; font-size: 1.05rem; margin: 0; }
+.booth-drop-hint { color: var(--muted); font-size: 0.9375rem; margin: 0; }
+.booth-file-row {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: center;
+  gap: 0.4rem 0.9rem;
+}
+.booth-file-name { font-weight: 600; overflow-wrap: anywhere; }
+
+/* Buttons: one primary family, flat ink fill, pressed deepens */
+.booth-btn,
+.btn-primary {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0.5rem;
+  min-height: 48px;
+  padding: 12px 22px;
+  border: 2px solid var(--ink);
+  border-radius: var(--radius-control);
+  background: var(--ink);
+  color: var(--on-accent);
+  font: inherit;
+  font-weight: 700;
+  font-size: 1.0625rem;
+  cursor: pointer;
+  text-align: center;
+  transition: background var(--motion-fast), border-color var(--motion-fast), transform var(--motion-fast);
+}
+.booth-btn:hover,
+.btn-primary:hover { background: var(--ink-hover); border-color: var(--ink-hover); }
+.booth-btn:active,
+.btn-primary:active {
+  background: var(--ink-active);
+  border-color: var(--ink-active);
+  transform: translateY(1px);
+}
+.booth-btn.is-notready { opacity: 0.45; }
+.booth-btn.is-notready:hover { background: var(--ink); border-color: var(--ink); }
+.booth-btn.is-notready:active { transform: none; }
+
+.btn-on-ink {
+  border-color: var(--on-accent);
+  background: var(--on-accent);
+  color: var(--ink);
+}
+.btn-on-ink:hover { background: #d3ea5c; border-color: #d3ea5c; }
+.btn-on-ink:active { background: #c3df4c; border-color: #c3df4c; transform: translateY(1px); }
+
+/* Quiet secondary: underlined text, no fill */
+.link-quiet {
+  display: inline-flex;
+  align-items: center;
+  min-height: 44px;
+  padding: 10px 2px;
+  background: none;
+  border: none;
+  font: inherit;
+  font-weight: 600;
+  color: var(--ink);
+  text-decoration: underline;
+  text-decoration-thickness: 2px;
+  text-underline-offset: 3px;
+  cursor: pointer;
+}
+.link-quiet:hover { color: var(--secondary); }
+
+/* Platform chips */
+.booth-chips { display: flex; flex-wrap: wrap; gap: 0.5rem; }
+.booth-chip {
+  min-height: 44px;
+  padding: 8px 16px;
+  border: 2px solid var(--ink);
+  border-radius: var(--radius-control);
+  background: var(--surface);
+  font: inherit;
+  font-weight: 600;
+  font-size: 0.9375rem;
+  cursor: pointer;
+  transition: background var(--motion-fast), color var(--motion-fast), transform var(--motion-fast);
+}
+.booth-chip:hover { background: var(--surface-alt); }
+.booth-chip:active { background: var(--surface-alt); transform: translateY(1px); }
+.booth-chip[aria-pressed="true"] {
+  background: var(--ink);
+  color: var(--on-accent);
+}
+
+/* Select with a drawn chevron */
+.booth-select-wrap { position: relative; }
+.booth-select {
+  width: 100%;
+  min-height: 44px;
+  padding: 10px 2.5rem 10px 14px;
+  border: 2px solid var(--ink);
+  border-radius: var(--radius-control);
+  background: var(--surface);
+  appearance: none;
+  font: inherit;
+  font-weight: 600;
+  cursor: pointer;
+}
+.booth-select:hover { background-color: var(--surface-alt); }
+.booth-select-wrap::after {
+  content: "";
+  position: absolute;
+  right: 17px;
+  top: 50%;
+  width: 8px;
+  height: 8px;
+  border-right: 2px solid var(--ink);
+  border-bottom: 2px solid var(--ink);
+  transform: translateY(-70%) rotate(45deg);
+  pointer-events: none;
+}
+
+/* Status, error, progress */
+.booth-status {
+  min-height: 1.4em;
+  margin: 0;
+  font-size: 0.9375rem;
+  color: var(--muted);
+}
+.booth-error {
+  border: 2px solid var(--ink);
+  border-radius: var(--radius-control);
+  background: var(--surface);
+  padding: 0.85rem 1rem;
+  font-weight: 600;
+  margin: 0;
+}
+.booth-progress {
+  height: 8px;
+  border-radius: 4px;
+  background: var(--surface-alt);
+  overflow: hidden;
+}
+.booth-progress-fill {
+  height: 100%;
+  width: 0;
+  background: var(--ink);
+  transition: width 220ms linear;
+}
+.booth-note { margin: 0; font-size: 0.9375rem; color: var(--muted); }
+.booth-stage > .booth-note { text-align: center; }
+
+/* The photobooth strip: the tool's result, and the site's signature object */
+.booth-result-title {
+  font-family: var(--font-display);
+  font-size: 1.25rem;
+  letter-spacing: 0.01em;
+  margin: 0;
+}
+.booth-strip {
+  border: 2px solid var(--ink);
+  border-radius: var(--radius-control);
+  background: var(--surface);
+  padding: 1rem;
+  display: grid;
+  justify-items: center;
+  gap: 0.9rem;
+}
+.booth-crop {
+  display: grid;
+  grid-template-columns: auto auto;
+  align-items: center;
+  gap: 0.9rem;
+}
+.booth-crop-img { border-radius: 50%; display: block; }
+.booth-crop-cap { font-size: 0.875rem; font-weight: 600; color: var(--secondary); }
+.booth-crop.is-in { animation: crop-in var(--motion-slow) both; }
+.booth-crop:nth-child(2).is-in { animation-delay: 130ms; }
+.booth-crop:nth-child(3).is-in { animation-delay: 260ms; }
+@keyframes crop-in {
+  from { opacity: 0; transform: translateY(10px) scale(0.97); }
+  to { opacity: 1; transform: none; }
+}
+.booth-strip-empty {
+  margin: 0;
+  padding: 1.2rem 0.6rem;
+  text-align: center;
+  color: var(--muted);
+  font-size: 0.9375rem;
+}
+
+/* ————— The sample (real input, real output) ————— */
+
+.sample {
+  background: var(--surface);
+  border-radius: var(--radius-booth);
+  padding: clamp(1.1rem, 2.6vw, 1.75rem);
+  display: grid;
+  gap: 1rem;
+  max-width: 1040px;
+  margin: var(--space-l, 3rem) auto 0;
+}
+.sample-title {
+  font-family: var(--font-display);
+  font-size: 1.35rem;
+  margin: 0;
+}
+.sample-grid { display: grid; gap: 1rem; grid-template-columns: 1fr 1fr; }
+@media (max-width: 640px) { .sample-grid { grid-template-columns: 1fr; } }
+.sample-fig { margin: 0; display: grid; gap: 0.4rem; align-content: start; }
+.sample-fig img {
+  width: 100%;
+  border: 2px solid var(--ink);
+  border-radius: var(--radius-control);
+  aspect-ratio: 1;
+  object-fit: cover;
+  background: var(--surface-alt);
+}
+.sample-cap { font-size: 0.875rem; color: var(--muted); margin: 0; }
+.sample-actions { display: flex; flex-wrap: wrap; align-items: center; gap: 0.4rem 1.2rem; }
+
+/* ————— Sections below the tool ————— */
+
+.style-tile {
+  background: var(--surface);
+  border-radius: var(--radius-control);
+  padding: 1.1rem;
+  display: grid;
+  gap: 0.55rem;
+  justify-items: start;
+  align-content: start;
+}
+.style-swatch { width: 76px; height: 76px; }
+.style-tile h3 { margin: 0; font-size: 1.15rem; }
+.style-tile p { margin: 0; color: var(--muted); font-size: 0.9375rem; line-height: 1.5; }
+
+/* Bands: a tone step instead of a drawn line */
+.ss-band { background: var(--surface); }
+.ss-closing,
+.ss-closing-band {
+  background: var(--ink);
+  color: var(--on-accent);
+}
+.ss-closing h2, .ss-closing-band h2 { color: var(--on-accent); }
+.ss-closing .ss-lead, .ss-closing-band .ss-lead { color: rgb(221 242 71 / 0.85); }
+.ss-closing a:not(.btn-on-ink):not(.btn-primary) { color: var(--on-accent); }
+
+/* Points and markers */
+.ss-points li::marker { color: var(--secondary); }
+
+/* FAQ rows that open to answers */
+.ss-faq-item {
+  background: var(--surface);
+  border-radius: var(--radius-control);
+}
+.ss-faq-item summary {
+  min-height: 44px;
+  padding: 0.9rem 1.1rem;
+  font-weight: 700;
+  cursor: pointer;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 1rem;
+  list-style: none;
+}
+.ss-faq-item summary::-webkit-details-marker { display: none; }
+.ss-faq-item summary::after {
+  content: "+";
+  font-family: var(--font-display);
+  font-size: 1.3rem;
+  line-height: 1;
+}
+.ss-faq-item[open] summary::after { content: "–"; }
+.ss-faq-item[open] summary { color: var(--secondary); }
+.ss-faq-answer { padding: 0 1.1rem 1rem; }
+
+/* Real tables keep their lines; everything else is separated by space */
+.ss-scroll table {
+  background: var(--surface);
+  border-radius: var(--radius-control);
+  border-collapse: separate;
+  border-spacing: 0;
+}
+.ss-scroll th {
+  text-align: left;
+  font-weight: 700;
+  background: var(--surface-alt);
+}
+.ss-scroll th, .ss-scroll td { padding: 0.6rem 0.9rem; text-align: left; }
+.ss-scroll tr + tr td, .ss-scroll tr + tr th { border-top: 1px solid rgb(20 23 11 / 0.14); }
+.pack-table { min-inline-size: 620px; }
+
+/* ————— Plans (pricing) ————— */
+
+.ss-plan {
+  background: var(--surface);
+  border-radius: var(--radius-booth);
+  padding: 1.5rem;
+  display: grid;
+  gap: 0.9rem;
+  align-content: start;
+}
+.ss-plan-name { font-family: var(--font-display); font-size: 1.35rem; margin: 0; }
+.ss-plan-price { display: flex; align-items: baseline; flex-wrap: wrap; gap: 0.55rem; margin: 0; }
+.ss-plan-amount { font-family: var(--font-display); font-size: 3.2rem; line-height: 1; }
+.ss-plan-period { color: var(--muted); font-weight: 600; font-size: 1.1rem; letter-spacing: 0.02em; }
+.ss-plan-body { margin: 0; font-size: 0.9375rem; line-height: 1.55; }
+.ss-plan-terms { font-size: 0.9rem; color: var(--muted); margin: 0; }
+.ss-plan-features { margin: 0; padding-inline-start: 1.2rem; display: grid; gap: 0.35rem; }
+.ss-plan-features li::marker { color: var(--secondary); }
+.ss-plan[data-featured] {
+  background: var(--ink);
+  color: var(--on-accent);
+}
+.ss-plan[data-featured] .ss-plan-name { color: var(--on-accent); }
+.ss-plan[data-featured] .ss-plan-period,
+.ss-plan[data-featured] .ss-plan-terms { color: rgb(221 242 71 / 0.82); }
+.ss-plan[data-featured] .ss-plan-features li::marker { color: var(--on-accent); }
+
+/* ————— Contact form ————— */
+
+.form-card {
+  background: var(--surface);
+  border-radius: var(--radius-booth);
+  padding: clamp(1.1rem, 2.6vw, 1.75rem);
+  display: grid;
+  gap: 1rem;
+  max-width: 640px;
+  margin-inline: auto;
+}
+.form-card label { font-weight: 700; font-size: 0.9375rem; display: grid; gap: 0.4rem; }
+.form-input {
+  width: 100%;
+  min-height: 44px;
+  padding: 10px 14px;
+  border: 2px solid var(--ink);
+  border-radius: var(--radius-control);
+  background: var(--surface);
+  font: inherit;
+}
+.form-input:hover { background-color: var(--surface-alt); }
+textarea.form-input { min-height: 150px; resize: vertical; }
+.form-status { min-height: 1.4em; margin: 0; font-size: 0.9375rem; color: var(--muted); }
+
+/* ————— Legal pages (quiet reading pages) ————— */
+
+.legal-body { max-width: 72ch; margin-inline: auto; padding-block-start: 0.75rem; }
+/* The legal head sits on the same centered measure as the body, so the page keeps one column. */
+.legal-head { max-width: 72ch; margin-inline: auto; }
+.legal-updated { color: var(--muted); font-size: 0.9375rem; margin: 0 0 1.5rem; }
+.legal-end { margin-top: 2.2rem; }
+
+/* Raw page sections (page heads, contact band, closing links) share the kit's
+   rhythm: same gutters via main's grid, spacing from one scale. */
+.page-head { padding-block: var(--space-m, 1.75rem) 0; }
+.page-lead { color: var(--muted); max-width: 62ch; }
+.contact-band { padding-block: var(--space-s-m, 1.25rem) 0; }
+.contact-aside { margin: 1.4rem auto 0; max-width: 58ch; text-align: center; color: var(--muted); }
+.end-cta { margin-block: var(--space-l, 3rem); }
+.table-checked { margin: 0.65rem 0 0; color: var(--muted); font-size: 0.875rem; }
+.pack-note { margin: 1.2rem 0 0; color: var(--muted); font-size: 0.9375rem; }
+
+/* The big pack price and its period read as one line: baseline, a real gap. */
+.ss-plan-amount { display: flex; align-items: baseline; flex-wrap: wrap; gap: 0.6rem; }
+.ss-plan-body { margin: 0; line-height: 1.55; }
+.ss-plan[data-featured] .ss-plan-body { color: var(--on-accent); }
+
+/* Legal sections: quiet stacked reading, one measure, no rails. */
+.legal-section { display: grid; gap: 0.7rem; margin-top: 2.1rem; }
+.legal-section:first-child { margin-top: 0; }
+.legal-section h2 { margin: 0; }
+.legal-list { margin: 0; padding-inline-start: 1.3rem; display: grid; gap: 0.5rem; }
+
+/* ————— Footer ————— */
+
+.ss-footer { background: transparent; }
+.ss-footer-title {
+  font-family: var(--font-display);
+  font-size: 1.05rem;
+  letter-spacing: 0.01em;
+  margin: 0 0 8px;
+}
+.ss-footer-group ul,
+.ss-footer-columns ul {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  display: grid;
+  gap: 2px;
+}
+.ss-footer-columns a {
+  display: inline-block;
+  padding: 8px 0;
+  text-decoration: underline;
+  text-decoration-thickness: 2px;
+  text-underline-offset: 3px;
+}
+.ss-footer-columns a:hover { color: var(--secondary); }
+.ss-footer-small {
+  margin-top: var(--space-l, 3rem);
+  color: var(--muted);
+  font-size: 0.9375rem;
+  max-width: 78ch;
+}
+.ss-footer-small p { margin: 0 0 0.5em; }
+
+/* ————— Motion off ————— */
+
+@media (prefers-reduced-motion: reduce) {
+  html { scroll-behavior: auto; }
+  *, *::before, *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+  }
+}
+
+/* ————— Kit alignment: the booth rides the kit's ToolFrame DOM ————— */
+
+/* section.ss-tool.booth > .ss-tool-body > .ss-tool-part; the white card is
+   its fill on the lime field, no drawn border. */
+.booth { border-color: transparent; }
+.booth > .ss-tool-body:not([data-split]) { grid-template-columns: minmax(0, 1fr); }
+@media (min-width: 900px) {
+  .booth > .ss-tool-body[data-split] { grid-template-columns: minmax(0, 1.05fr) minmax(0, 0.95fr); align-items: start; }
+}
+.booth-form { display: grid; gap: 1.05rem; min-width: 0; }
+.booth-result { display: grid; gap: 0.8rem; align-content: start; min-width: 0; }
+.booth-file-input { position: absolute; inline-size: 1px; block-size: 1px; opacity: 0; }
+
+/* The hero's short answer sits under the tool, centred on the lime field */
+.ss-hero .ss-hero-intro { max-inline-size: 68ch; margin-inline: auto; text-align: center; }
+.ss-hero .ss-hero-intro p { color: var(--muted); font-size: 1.125rem; }
+
+/* The circular preview: a control with a visible edge, drag to move */
+.booth-frame { display: grid; justify-items: center; gap: 0.55rem; }
+.booth-preview {
+  width: clamp(190px, 52vw, 250px);
+  aspect-ratio: 1;
+  border: 2px solid var(--ink);
+  border-radius: 50%;
+  cursor: grab;
+  touch-action: none;
+  background: var(--surface-alt);
+}
+.booth-preview:active { cursor: grabbing; }
+.booth-zoom { width: 100%; max-width: 320px; accent-color: var(--ink); }
+
+/* The sample card inside a section's aside column */
+.ss-body .sample { margin: 0; max-width: none; }
+/* ————— Phone: the tool must keep its action on the first screen ————— */
+/* Placed last so it wins the cascade over the desktop rules above. */
+@media (max-width: 640px) {
+  .hero { padding-block: 0.8rem 1.1rem; }
+  .hero-title { margin-block-end: 0.3em; }
+  .booth { padding: 0.8rem; }
+  .booth-form { gap: 0.45rem; }
+  .booth-stage, .booth-side { gap: 0.45rem; }
+  .booth-field { gap: 0.2rem; }
+  .booth-label { font-size: 0.875rem; }
+  /* Loaded: the photo window and its zoom share one row, the hint spans under both. */
+  .booth-frame {
+    grid-template-columns: minmax(0, 126px) minmax(0, 1fr);
+    grid-template-areas: "canvas zoom" "hint hint";
+    align-items: start;
+    justify-items: stretch;
+    column-gap: 0.55rem;
+    row-gap: 0.35rem;
+  }
+  .booth-frame > .booth-preview { grid-area: canvas; width: 100%; }
+  .booth-frame > .ss-field {
+    grid-area: zoom;
+    grid-template-columns: minmax(0, 1fr) auto;
+    grid-template-areas: "label value" "control control";
+    align-self: center;
+    gap: 0.2rem;
+  }
+  .booth-frame > .ss-field > .ss-field-label { grid-area: label; }
+  .booth-frame > .ss-field > .ss-field-control { grid-area: control; }
+  .booth-frame > .ss-field > .ss-field-value { grid-area: value; }
+  .booth-frame > .booth-note { grid-area: hint; font-size: 0.8125rem; }
+  .ss-hero-tool .ss-primary.booth-btn { min-block-size: 46px; font-size: 1rem; }
+  .booth-chips { gap: 0.4rem; }
+  .booth-chip { min-height: 34px; padding: 4px 10px; font-size: 0.8125rem; }
+  /* A loaded photo collapses to one compact row: file name and Replace on one line. */
+  .booth-drop.has-file { padding: 0.4rem 0.6rem; }
+  .booth-drop.has-file > .ss-file {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    justify-content: center;
+    column-gap: 0.5rem;
+    padding: 4px 8px;
+    font-size: 0.8125rem;
+    text-align: left;
+  }
+  .ss-drop .ss-file > .booth-file-row { flex: 1 1 auto; min-width: 0; margin: 0; font-size: 0.8125rem; text-align: left; }
+}
+
+/* The sample card inside a section's aside column */
+.sample-badge {
+  display: inline-block;
+  justify-self: start;
+  padding: 4px 14px;
+  border: 2px solid var(--ink);
+  border-radius: 999px;
+  background: var(--surface-alt);
+  font-weight: 700;
+  font-size: 0.875rem;
+  margin: 0;
 }

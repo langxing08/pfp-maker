@@ -19,6 +19,13 @@
 // and audio worklets). A missing manifest or an unmapped route fails open: no
 // script-src is sent for that response, with a console note so the gap is
 // observable.
+import { handleShipsiteAuth } from "./lib/shipsite-auth.mjs";
+import { checkoutHandoff } from "./lib/shipsite-checkout.mjs";
+import { handleAuthFallback } from "./backend/auth.mjs";
+import { handlePay } from "./backend/pay.mjs";
+import { handleContactPost } from "./backend/contact.mjs";
+import { handleEventsPost } from "./backend/events.mjs";
+
 const cspManifestCache = new WeakMap();
 
 // The site's analytics report through its own Content-Security-Policy. A
@@ -197,11 +204,41 @@ async function retainedStyle(request, response, env, ctx) {
 }
 
 export default {
-  async fetch(request, env, ctx) {
+  fetch: checkoutHandoff(async function (request, env, ctx) {
     const secureUrl = httpsRedirectFor(request.url);
     if (secureUrl) return new Response(null, { status: httpsRedirectStatus(request.method), headers: { Location: secureUrl, "Cache-Control": "public, max-age=3600" } });
     const canonical = publicHostRedirect(request, env);
     if (canonical) return Response.redirect(canonical, 308);
+    // The site's own /api routes: the sign-in bridge owns /api/auth/* the
+    // moment its secrets bind; until then the contract's fallbacks answer.
+    // Then the Waffo pack routes, the contact form and the events sink.
+    if (new URL(request.url).pathname.startsWith("/api/")) {
+      let api = null;
+      try {
+        api = (await handleShipsiteAuth(request, env)) ?? null;
+      } catch {
+        api = null;
+      }
+      if (!api) {
+        api =
+          (await handleAuthFallback(request)) ??
+          (await handlePay(request, env)) ??
+          (await handleContactPost(request, env)) ??
+          (await handleEventsPost(request, env));
+      }
+      if (api) {
+        const preview = env.SHIPSITE_ENVIRONMENT === "preview";
+        const headers = new Headers(api.headers);
+        headers.set("Content-Security-Policy", `base-uri 'self'; object-src 'none'; frame-ancestors ${preview ? "https://shipsite.ai https://www.shipsite.ai" : "'none'"}; form-action 'self'`);
+        headers.set("Strict-Transport-Security", "max-age=31536000; includeSubDomains; preload");
+        headers.set("X-Content-Type-Options", "nosniff");
+        if (!preview) headers.set("X-Frame-Options", "DENY");
+        else headers.delete("X-Frame-Options");
+        headers.set("Referrer-Policy", referrerPolicyFor(request.url));
+        headers.set("Permissions-Policy", "camera=(), microphone=(self), geolocation=()");
+        return new Response(api.body, { status: api.status, headers });
+      }
+    }
     const response = await retainedStyle(request, await env.ASSETS.fetch(request), env, ctx);
     const headers = new Headers(response.headers);
     const cacheControl = cacheControlFor(new URL(request.url).pathname, response.status);
@@ -245,5 +282,5 @@ export default {
     }
     const status = permanentRedirectStatus(response.status);
     return new Response(response.body, { status, statusText: status === response.status ? response.statusText : "Permanent Redirect", headers });
-  },
+  }),
 };
