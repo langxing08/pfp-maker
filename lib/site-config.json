@@ -232,10 +232,8 @@
     "dataDisplay": "sizes and prices as plain rows in surface fills, no hairline",
     "iconLanguage": "no icon tiles; the one recurring glyph is the three-circle s",
     "sectionSequence": [
-      "tool",
       "how-it-works",
       "styles",
-      "free-no-ai",
       "faq",
       "get-started"
     ],
@@ -310,8 +308,7 @@
         },
         {
           "type": "hero",
-          "variant": "one compact ink Anton line centred, reading as the tool's na",
-          "source": "tool"
+          "variant": "one compact ink Anton line centred, reading as the tool's na"
         },
         {
           "type": "prose",
@@ -322,32 +319,6 @@
           "variant": "preset tiles, each led by a circular sample swatch drawn in",
           "source": "styles",
           "span": 12
-        },
-        {
-          "type": "row",
-          "children": [
-            {
-              "type": "group",
-              "span": 7,
-              "children": [
-                {
-                  "type": "prose",
-                  "source": "free-no-ai"
-                }
-              ]
-            },
-            {
-              "type": "group",
-              "span": 5,
-              "children": [
-                {
-                  "type": "media",
-                  "variant": "attributed photo in the strip-frame treatment",
-                  "source": "free-no-ai"
-                }
-              ]
-            }
-          ]
         },
         {
           "type": "faq",

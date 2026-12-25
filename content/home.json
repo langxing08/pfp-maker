@@ -5,17 +5,12 @@
   "heroText": "Pick a style, frame the circle, and export a set of avatars at the exact size Discord, Instagram, TikTok or X wants — free, right in your browser.",
   "ctas": [
     {
-      "label": "Add a photo",
+      "label": "Choose a photo",
       "href": "/",
       "primary": true
     }
   ],
   "sections": [
-    {
-      "id": "tool",
-      "title": "The tool",
-      "body": "The editor above is the whole product: one photo in, a finished avatar out. A pfp is just the avatar that stands in for you online ([Wikipedia](https://en.wikipedia.org/wiki/Avatar_(computing)))."
-    },
     {
       "id": "how-it-works",
       "title": "How it works",
@@ -67,25 +62,6 @@
         {
           "title": "Gaming",
           "body": "Bold colors that hold up next to game logos, including a Gorilla Tag set."
-        }
-      ]
-    },
-    {
-      "id": "free-no-ai",
-      "title": "Free, private, and no AI",
-      "body": "Everything here works without an account and without AI generation.",
-      "items": [
-        {
-          "title": "Your photo stays with you",
-          "body": "The editor runs entirely in your browser — your photo never leaves your device."
-        },
-        {
-          "title": "Free means usable",
-          "body": "Free exports are watermarked, low-resolution previews with no daily cap. One-time packs on the [pricing page](/pricing/) unlock clean HD files."
-        },
-        {
-          "title": "Background-free exports",
-          "body": "Choose a transparent PNG to drop on any profile color."
         }
       ]
     },
