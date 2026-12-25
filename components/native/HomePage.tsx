@@ -88,6 +88,13 @@ export default function HomePage({ route, content, config }: NativeRouteProps) {
                         <StyleSwatch name={swatchFor(item.title ?? "")} />
                         <h3>{item.title}</h3>
                         <p>{inline(item.body ?? "")}</p>
+                        {swatchFor(item.title ?? "") === "pride" ? (
+                          <p className="style-tile-link">
+                            <a className="link-quiet" href="/pride-pfp-maker/">
+                              Open the pride pfp maker
+                            </a>
+                          </p>
+                        ) : null}
                       </article>
                     ))}
                   </Cards>

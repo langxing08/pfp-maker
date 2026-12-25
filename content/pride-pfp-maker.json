@@ -1,0 +1,76 @@
+{
+  "title": "Pride PFP Maker – Free Rainbow Ring Avatar for Discord",
+  "description": "Make a rainbow pride pfp in your browser: upload a selfie, pick a pride ring preset, and export the right circle for Discord, Instagram, TikTok or X. No sign-up.",
+  "h1": "Pride PFP Maker – Rainbow Ring Avatars for Discord, Instagram & TikTok",
+  "heroText": "The pride preset is already picked in the editor below, so all you do is drop in a photo, frame the circle and export. Nothing to sign up for, and your photo never leaves your browser — the whole thing runs on your device, with no AI generation in the way. And if rainbow isn't your look today, the pride ring styling combines freely with every other style preset on the site.",
+  "ctas": [
+    {
+      "label": "Make your pride pfp",
+      "href": "/pride-pfp-maker/#editor",
+      "primary": true
+    },
+    {
+      "label": "See HD pack terms",
+      "href": "/pricing/"
+    }
+  ],
+  "sections": [
+    {
+      "id": "privacy",
+      "title": "Your photo stays yours",
+      "body": "The editor on this page needs no account, no email and no sign-up of any kind. Your selfie is processed entirely inside your browser — it is never uploaded to a server — and you don't have to touch any AI generation to get a finished pride avatar. Close the tab and nothing about your photo remains."
+    },
+    {
+      "id": "platform-export",
+      "title": "The right circle for every platform",
+      "body": "Discord, Instagram, TikTok and X all crop avatars to a circle at their own sizes, and a crop that fits one can clip a rainbow ring on another. The editor exports a one-click circular crop at the correct size for each platform, so the ring shows evenly whether your avatar sits in a Discord server, a TikTok profile or a post on X."
+    },
+    {
+      "id": "free-vs-hd",
+      "title": "Free preview export, one-time HD pack removes the watermark",
+      "body": "You can try everything on this page for free: free preview exports carry a watermark and low resolution, which is enough to see how the pride ring sits on your photo. When you want a watermark-free, high-resolution avatar, the one-time HD pack unlocks it — a single purchase, no subscription. The exact terms and current price are on the [pricing page](/pricing/)."
+    },
+    {
+      "id": "how-to",
+      "title": "How to make a pride pfp",
+      "body": "Four steps, tested end to end against the live editor on this page:",
+      "items": [
+        {
+          "title": "Drop in a selfie",
+          "body": "Drag a photo into the editor or pick one from your device. It loads instantly and stays in your browser."
+        },
+        {
+          "title": "Pick the pride ring preset",
+          "body": "The rainbow ring is pre-selected on this page. Mix it with any other style preset if you want the ring on top of another look."
+        },
+        {
+          "title": "Frame the circle",
+          "body": "Drag and zoom until the ring sits evenly around your face the way it will appear cropped."
+        },
+        {
+          "title": "Export",
+          "body": "Choose your platform — Discord, Instagram, TikTok or X — and download the correctly sized circle."
+        }
+      ]
+    },
+    {
+      "id": "start",
+      "title": "Ready when you are",
+      "body": "The editor at the top of this page is already set to the pride ring preset — scroll up, drop in your selfie and make your pride pfp now."
+    }
+  ],
+  "faq": [
+    {
+      "question": "Which platforms does the pride pfp export for?",
+      "answer": "Discord, Instagram, TikTok and X. Each export is a one-click circular crop at that platform's avatar size."
+    },
+    {
+      "question": "Is my photo uploaded anywhere?",
+      "answer": "No. The editor runs entirely in your browser and your photo never leaves your device — there is no server upload and no account involved."
+    },
+    {
+      "question": "What does the free export include, and what does the HD pack add?",
+      "answer": "The free export is a preview: it carries a watermark at low resolution. A one-time HD pack purchase removes the watermark and unlocks high-resolution exports. Full terms are on the pricing page."
+    }
+  ]
+}

@@ -78,12 +78,19 @@ async function decodePhoto(url: string): Promise<Photo> {
 // paintAvatar is shared with scripts/make-samples.ts (see @/lib/pfp-render),
 // so the sample images on this page come from the same code the tool runs.
 
-export default function PfpTool({ strings: t }: { strings: UiStrings }) {
+export default function PfpTool({
+  strings: t,
+  defaultStyle = "plain",
+}: {
+  strings: UiStrings;
+  /** The style the booth opens on; the chips beside it stay switchable. */
+  defaultStyle?: StyleId;
+}) {
   const [photo, setPhoto] = useState<Photo | null>(null);
   const [status, setStatus] = useState<"empty" | "loaded" | "working" | "done">("empty");
   const [errorCode, setErrorCode] = useState<"unsupported_format" | "too_large" | "decode" | null>(null);
   const [errorText, setErrorText] = useState("");
-  const [style, setStyle] = useState<StyleId>("plain");
+  const [style, setStyle] = useState<StyleId>(defaultStyle);
   const [platform, setPlatform] = useState("512");
   const [zoom, setZoom] = useState(100);
   const [offset, setOffset] = useState<Offset>({ x: 0, y: 0 });

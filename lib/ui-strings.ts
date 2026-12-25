@@ -96,6 +96,8 @@ const primary = {
   checkedLabel: "Checked",
   contactAside: "Replies go to the email you give. Messages are kept for 12 months, then deleted.",
   contactFaqTitle: "Questions people ask before writing",
+  prideFaqTitle: "Questions about the pride pfp",
+  prideAllStylesLine: "Every other preset — pixel, neon, watercolor and more — lives in the main Pfp Maker.",
 } satisfies Record<string, string>;
 
 export type UiStringKey = keyof typeof primary;
