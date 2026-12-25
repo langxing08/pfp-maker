@@ -1,7 +1,7 @@
 {
   "title": "Pfp Maker Pricing – One-Time Packs, No Subscription",
   "description": "Free watermarked previews, or a one-time pack for HD avatar exports. See Starter Pack and Creator Pack prices, what each unlocks, and billing answers.",
-  "h1": "Pricing",
+  "h1": "PFP Maker Pricing",
   "heroText": "Pfp Maker is free to use for watermarked previews, and two one-time packs unlock watermark-free, high-resolution avatar downloads. There is no subscription: you pay once for a pack and use it when you need it.",
   "ctas": [
     {
@@ -11,6 +11,11 @@
     }
   ],
   "sections": [
+    {
+      "id": "how-much",
+      "title": "How much does PFP Maker cost?",
+      "body": "Short answer: nothing, unless you want HD downloads. Making avatars is free — every style and preset, unlimited watermarked previews, no account. HD exports without the watermark come as one-time packs: the Starter Pack is $4 for 10 exports and the Creator Pack is $9 for 50, and neither is a subscription — you pay once and nothing renews."
+    },
     {
       "id": "plans",
       "title": "Plans",
@@ -103,6 +108,14 @@
   ],
   "faq": [
     {
+      "question": "Is there a free pfp maker?",
+      "answer": "Yes — Pfp Maker is free to use. Every style and preset is available with no account, and watermarked previews are always free. A pack is only needed when you want watermark-free HD downloads."
+    },
+    {
+      "question": "Does PFP Maker cost money per month?",
+      "answer": "No. There is no monthly plan and no subscription. The only paid items are one-time packs — $4 for 10 HD exports or $9 for 50 — and nothing renews or bills again."
+    },
+    {
       "question": "Is this a subscription?",
       "answer": "No. Starter Pack and Creator Pack are one-time payments, and the free preview tier stays free. Nothing renews and there is no monthly bill to cancel."
     },
@@ -170,10 +183,26 @@
           "name": "Pfp Maker"
         }
       },
-      {
-        "@type": "FAQPage",
-        "mainEntity": [
-          {
+        {
+          "@type": "FAQPage",
+          "mainEntity": [
+            {
+              "@type": "Question",
+              "name": "Is there a free pfp maker?",
+              "acceptedAnswer": {
+                "@type": "Answer",
+                "text": "Yes — Pfp Maker is free to use. Every style and preset is available with no account, and watermarked previews are always free. A pack is only needed when you want watermark-free HD downloads."
+              }
+            },
+            {
+              "@type": "Question",
+              "name": "Does PFP Maker cost money per month?",
+              "acceptedAnswer": {
+                "@type": "Answer",
+                "text": "No. There is no monthly plan and no subscription. The only paid items are one-time packs — $4 for 10 HD exports or $9 for 50 — and nothing renews or bills again."
+              }
+            },
+            {
             "@type": "Question",
             "name": "Is this a subscription?",
             "acceptedAnswer": {
