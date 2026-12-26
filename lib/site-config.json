@@ -563,6 +563,7 @@
     }
   ],
   "footerNote": "PFP Maker is an independent site and is not affiliated with Discord, Instagram, TikTok, X or any game. Free exports carry a small watermark; pack purchases are one-time and refunds follow the refund policy.",
+  "attribution": false,
   "freeFirstLaunch": {
     "reason": "no_domain",
     "deferred": [
@@ -571,7 +572,6 @@
     ],
     "reviewPricing": true
   },
-  "attribution": false,
   "analyticsTags": {
     "ga4": "G-SDD82N5P8D"
   },
