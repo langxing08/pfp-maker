@@ -167,6 +167,11 @@ img, svg, video { max-width: 100%; height: auto; }
   .ss-brand { font-size: 1.15rem; }
 }
 
+/* One reading measure site-wide: the kit's 80ch ran ~93 characters a line at
+   1440px; 64ch keeps every reading column in the 45–75 (forms, contact) and
+   45–90 (guides) character range. */
+:root { --ss-measure: 64ch; }
+
 /* ————— Hero: one compact line, the booth under it ————— */
 
 .hero { padding-block: var(--space-m, 2rem) var(--space-l, 3rem); }
@@ -176,7 +181,7 @@ img, svg, video { max-width: 100%; height: auto; }
   text-align: center;
 }
 .hero-intro {
-  max-width: 66ch;
+  max-width: var(--ss-lead, 880px);
   margin: 1.4rem auto 0;
   text-align: center;
   font-size: 1.125rem;
@@ -519,6 +524,8 @@ img, svg, video { max-width: 100%; height: auto; }
 .ss-scroll th, .ss-scroll td { padding: 0.6rem 0.9rem; text-align: left; }
 .ss-scroll tr + tr td, .ss-scroll tr + tr th { border-top: 1px solid rgb(20 23 11 / 0.14); }
 .pack-table { min-inline-size: 620px; }
+/* A label column that fits its words: "Starter Pack" must not wrap at 390px. */
+.pack-table th { white-space: nowrap; }
 
 /* ————— Plans (pricing) ————— */
 
@@ -570,23 +577,47 @@ img, svg, video { max-width: 100%; height: auto; }
 }
 .form-input:hover { background-color: var(--surface-alt); }
 textarea.form-input { min-height: 150px; resize: vertical; }
-.form-status { min-height: 1.4em; margin: 0; font-size: 0.9375rem; color: var(--muted); }
+.form-status { min-height: 1.4em; margin: 0; font-size: 0.9375rem; color: var(--muted); max-inline-size: var(--prose-measure, 34rem); margin-inline: auto; }
 
 /* ————— Legal pages (quiet reading pages) ————— */
 
-.legal-body { max-width: 72ch; margin-inline: auto; padding-block-start: 0.75rem; }
-/* The legal head sits on the same centered measure as the body, so the page keeps one column. */
-.legal-head { max-width: 72ch; margin-inline: auto; }
+.legal-body { max-width: var(--ss-measure, 64ch); margin-inline: auto; padding-block-start: var(--ss-section); }
+/* The legal head sits on the kit's headline measure, the body on the reading measure. */
+.legal-head { max-width: var(--ss-lead, 880px); margin-inline: auto; }
 .legal-updated { color: var(--muted); font-size: 0.9375rem; margin: 0 0 1.5rem; }
 .legal-end { margin-top: 2.2rem; }
 
 /* Raw page sections (page heads, contact band, closing links) share the kit's
    rhythm: same gutters via main's grid, spacing from one scale. */
-.page-head { padding-block: var(--space-m, 1.75rem) 0; }
-.page-lead { color: var(--muted); max-width: 62ch; }
-.contact-band { padding-block: var(--space-s-m, 1.25rem) 0; }
-.contact-aside { margin: 1.4rem auto 0; max-width: 58ch; text-align: center; color: var(--muted); }
-.end-cta { margin-block: var(--space-l, 3rem); }
+/* One vertical rhythm (post-launch item 8): every section opens with the
+   same room above its content — the kit's own --ss-section token — and
+   separates from the previous section by that same token, so bottom padding
+   collapses to 0. The hero keeps its own tighter top room by design: it is
+   not a section, and the booth must stay inside the first screen. */
+.ss-section { padding-block-end: 0; }
+.ss-section:not(.ss-band) + .ss-section:not(.ss-band) { padding-block-start: var(--ss-section); }
+.page-head { padding-block: var(--ss-section) 0; }
+.contact-band { padding-block: var(--ss-section) 0; }
+.end-cta { margin-block: var(--ss-section) 0; }
+
+/* One reading measure and one heading width across pages (post-launch
+   items 5, 2, 7): unclassed body copy reads at --prose-measure (34rem puts
+   every measured line in the 45–75 character range, forms and contact
+   included), headings share one width (--head-measure, 48rem = the content
+   track). Kit blocks with their own caps (.ss-head, .ss-flow, cards, the
+   legal end line) keep theirs. */
+:root { --prose-measure: 34rem; --head-measure: 48rem; }
+:where(.ss-hero, .ss-section, .page-head, .contact-band, .legal-body) :where(h1, h2, h3, h4):not([class]) {
+  max-inline-size: var(--head-measure);
+  margin-inline: auto;
+}
+:where(.ss-hero, .ss-section, .page-head, .contact-band, .legal-body) :where(p, ul, ol, dl, blockquote):not([class]) {
+  max-inline-size: var(--prose-measure);
+  margin-inline: auto;
+}
+
+.page-lead { color: var(--muted); max-width: var(--prose-measure, 34rem); margin-inline: auto; }
+.contact-aside { margin: 1.4rem auto 0; max-width: var(--prose-measure, 34rem); text-align: center; color: var(--muted); }
 .table-checked { margin: 0.65rem 0 0; color: var(--muted); font-size: 0.875rem; }
 .pack-note { margin: 1.2rem 0 0; color: var(--muted); font-size: 0.9375rem; }
 /* Pack cards: two wide cards plus the featured pack as a full-width row keep
@@ -668,7 +699,7 @@ textarea.form-input { min-height: 150px; resize: vertical; }
 .booth-file-input { position: absolute; inline-size: 1px; block-size: 1px; opacity: 0; }
 
 /* The hero's short answer sits under the tool, centred on the lime field */
-.ss-hero .ss-hero-intro { max-inline-size: 68ch; margin-inline: auto; text-align: center; }
+.ss-hero .ss-hero-intro { max-inline-size: var(--ss-lead, 880px); margin-inline: auto; text-align: center; }
 .ss-hero .ss-hero-intro p { color: var(--muted); font-size: 1.125rem; }
 
 /* The circular preview: a control with a visible edge, drag to move */

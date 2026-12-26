@@ -130,6 +130,42 @@ export default function HomePage({ route, content, config }: NativeRouteProps) {
               return (
                 <Section key={id} id={id} title={section.title} lead={section.body} aside={<SampleSet strings={t} />}>
                   <Points items={(section.items ?? []).map((item) => ({ title: item.title, text: item.body }))} />
+                  {/* A scannable anchor for the free-vs-HD facts, drawn in code
+                      from the same facts the lead and items state. */}
+                  <div className="ss-scroll">
+                    <table className="pack-table mini-pack">
+                      <caption className="sr-only">What free previews and HD packs include</caption>
+                      <thead>
+                        <tr>
+                          <th scope="col"><span className="sr-only">Feature</span></th>
+                          <th scope="col">Free preview</th>
+                          <th scope="col">HD pack</th>
+                        </tr>
+                      </thead>
+                      <tbody>
+                        <tr>
+                          <th scope="row">Watermark</th>
+                          <td>Yes</td>
+                          <td>No</td>
+                        </tr>
+                        <tr>
+                          <th scope="row">Resolution</th>
+                          <td>Low</td>
+                          <td>High</td>
+                        </tr>
+                        <tr>
+                          <th scope="row">Daily cap</th>
+                          <td>None</td>
+                          <td>None</td>
+                        </tr>
+                        <tr>
+                          <th scope="row">Price</th>
+                          <td>Free</td>
+                          <td>One-time</td>
+                        </tr>
+                      </tbody>
+                    </table>
+                  </div>
                 </Section>
               );
             case "faq":

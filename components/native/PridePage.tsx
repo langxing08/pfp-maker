@@ -17,7 +17,7 @@ import type { NativeRouteProps } from "./registry";
 import PfpTool from "./PfpTool";
 
 type StepData = { title?: string; body?: string };
-type SectionData = { id?: string; title?: string; body?: string; steps?: StepData[] };
+type SectionData = { id?: string; title?: string; body?: string; steps?: StepData[]; items?: StepData[] };
 type FaqEntry = { question?: string; answer?: string };
 type CtaData = { label?: string; href?: string };
 
@@ -48,7 +48,7 @@ export default function PridePage({ route, content, config }: NativeRouteProps) 
             case "how-to":
               return (
                 <Section key={id} id={id} title={section.title} lead={section.body}>
-                  <Points items={(section.steps ?? []).map((step) => ({ title: step.title, text: step.body }))} />
+                  <Points items={(section.steps ?? section.items ?? []).map((step) => ({ title: step.title, text: step.body }))} />
                 </Section>
               );
             case "start":

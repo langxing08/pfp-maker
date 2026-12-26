@@ -154,15 +154,19 @@ export default function PfpTool({
     };
   };
 
-  const adoptUrl = (url: string, name: string) => {
+  const adoptUrl = (url: string, name: string, autorun = false) => {
     if (photoUrlRef.current && photoUrlRef.current !== url) URL.revokeObjectURL(photoUrlRef.current);
     photoUrlRef.current = url;
     decodePhoto(url)
       .then((decoded) => {
-        setPhoto({ ...decoded, name });
+        const next = { ...decoded, name };
+        setPhoto(next);
         setErrorCode(null);
         setErrorText("");
         setStatus("loaded");
+        // The sample must show a working result, not just a loaded photo:
+        // run the export once so the result panel and download appear.
+        if (autorun) make(next);
       })
       .catch(() => {
         setErrorCode("decode");
@@ -191,15 +195,15 @@ export default function PfpTool({
         if (!res.ok) throw new Error("sample");
         return res.blob();
       })
-      .then((blob) => adoptUrl(URL.createObjectURL(blob), "sample-portrait.png"))
+      .then((blob) => adoptUrl(URL.createObjectURL(blob), "sample-portrait.png", true))
       .catch(() => {
         setErrorCode("decode");
         setErrorText(t.errorDecode);
       });
   };
 
-  const make = () => {
-    if (!photo || status === "working") return;
+  const make = (source: Photo | null = photo) => {
+    if (!source || status === "working") return;
     setStatus("working");
     // Yield one frame so "Cutting…" paints before the synchronous render.
     requestAnimationFrame(() =>
@@ -208,7 +212,7 @@ export default function PfpTool({
           const canvas = document.createElement("canvas");
           canvas.width = FREE_SIZE;
           canvas.height = FREE_SIZE;
-          paintAvatar(canvas, photo, zoom, offset, style, true);
+          paintAvatar(canvas, source, zoom, offset, style, true);
           canvas.toBlob((blob) => {
             if (!blob) {
               setErrorCode("decode");
@@ -349,13 +353,11 @@ export default function PfpTool({
               </>
             )}
           </Dropzone>
-          {!photo ? (
-            <p className="booth-note">
-              <button type="button" className="link-quiet" data-shipsite-sample onClick={loadSample}>
-                {t.trySample}
-              </button>
-            </p>
-          ) : null}
+          <p className="booth-note">
+            <button type="button" className="link-quiet" data-shipsite-sample onClick={loadSample}>
+              {t.trySample}
+            </button>
+          </p>
           {photo ? (
             <div className="booth-frame">
               <canvas
