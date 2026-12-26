@@ -100,8 +100,12 @@ export default function HomePage({ route, content, config }: NativeRouteProps) {
                 </Fragment>
               );
             case "how-it-works":
+              // The lead rides in the flow, not the head: a steps set is a wide
+              // block like the style tiles, so it sits on the page's shared left
+              // edge instead of the centered prose column.
               return (
-                <Section key={id} id={id} title={section.title} lead={section.body}>
+                <Section key={id} id={id} title={section.title}>
+                  <p className="ss-lead lead">{inline(section.body ?? "")}</p>
                   <Points items={(section.steps ?? []).map((step) => ({ title: step.title, text: step.body }))} />
                 </Section>
               );
