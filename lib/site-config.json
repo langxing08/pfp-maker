@@ -571,7 +571,9 @@
     ],
     "reviewPricing": true
   },
+  "attribution": false,
   "analyticsTags": {
     "ga4": "G-SDD82N5P8D"
-  }
+  },
+  "googleSiteVerification": "ilDoHhbJNGwfEGUDgGo0y6blfxTXS3H7kLjpyyQIdOg"
 }
